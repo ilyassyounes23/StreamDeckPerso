@@ -1,58 +1,64 @@
 # StreamDeckPerso — Télécommande Tactile Android & Compagnon Windows
 
-**StreamDeckPerso** transforme votre téléphone Android en véritable contrôleur matériel **Stream Deck** connecté en temps réel par WebSocket/HTTP à un compagnon léger Windows (sans dépendance cloud ni raccourci clavier instable pour l'audio/média).
+**StreamDeckPerso** transforme n'importe quel téléphone Android en véritable contrôleur matériel **Stream Deck** connecté en temps réel par Wi-Fi à un compagnon Windows autonome (sans compte cloud, sans Python requis pour l'utilisateur final).
 
 ---
 
-## Architecture du Projet
+## Installation Prête à l'Emploi (Tout PC Windows + Tout Téléphone Android)
 
-1. **Compagnon Windows (`main_companion.py`, `companion/`)**
-   - Serveur **FastAPI + Uvicorn** sur le port `8765` (WebSocket `/ws` + API REST `/api/*`).
-   - **Télémétrie matérielle** (`hardware_monitor.py`) : CPU, Dual GPU (`NVIDIA NVML` + `Intel UHD`), VRAM et historique temps réel.
-   - **Contrôle Média natif GSMTC** (`media_controller.py`) : Pause/Lecture fiable sur Chrome/Edge en arrière-plan via `winsdk`.
-   - **Contrôle Audio Windows CoreAudio** (`audio_controller.py`) : Volume +/- et Muet via `pycaw`.
-   - **Contrôle Discord** (`discord_controller.py`) : Lecture dynamique du raccourci Discord global (`Ctrl+Maj+F12` ou config LevelDB) et envoi bas niveau sans interférer avec Chrome.
-   - **Lanceur Spotify interactif** (`spotify_controller.py`) : Lancement garanti sur `WinSta0\Default` (`schtasks /it`) et mise au premier plan propre via `EnumDesktopWindows` + `AttachThreadInput`.
-   - **Interface Tray Windows** (`tray_app.py`) : QR Code d'appairage, sélecteur d'IP LAN filtrant les cartes virtuelles (WSL/Hyper-V), démarrage automatique.
-   - **Catalogue de 325 actions** (`actions_catalog.json`).
+1. **Installer sur PC Windows :**
+   - Téléchargez et exécutez [`release/StreamDeckPerso-Setup.exe`](release/StreamDeckPerso-Setup.exe).
+   - Lancez **Stream Deck Perso** depuis le bureau.
+   - *Au tout premier démarrage :* acceptez la fenêtre du **Pare-feu Windows** (*Autoriser l'accès* sur votre réseau) pour que votre téléphone puisse joindre le PC. Attendez ~5 secondes que le voyant passe au vert **`● Serveur Actif`**.
 
-2. **Application Android (`android_app/` — v1.3.0)**
-   - Interface hybride **WebView matérielle** (`MainActivity.java` + `assets/www/`).
-   - **Design matériel Stream Deck** : Châssis sombre mat, alvéoles encastrées et touches strictement **carrées `1:1`** (Portrait `3×4`/`3×5` et Paysage `4×3`/`5×3`).
-   - **Sensations tactiles & haptique native** (`AndroidBridge.triggerHaptic`) + animations physiques d'enfoncement au toucher.
-   - **Swipe fluide & Profils/Dossiers** : Navigation par glissement horizontal entre pages, indicateurs LED, dossiers hiérarchiques et éditeur **Bottom Sheet** tactile.
-   - **Mode Plein Écran Immersif « Pure Deck »** : Masquage complet de l'UI et des barres système Android (`WindowInsetsControllerCompat`) avec sortie sécurisée anti-appui accidentel (double-tap dans le coin ou balayage depuis le haut).
+2. **Installer sur Android :**
+   - Téléchargez et installez [`release/StreamDeckPerso.apk`](release/StreamDeckPerso.apk) sur votre téléphone Android (connecté au **même Wi-Fi** que le PC).
+   - Ouvrez l'application : elle **détecte et se connecte automatiquement** au PC (Broadcast UDP + scan du réseau local Wi-Fi, PIN par défaut `1234`).
+   - *(Si votre box Wi-Fi bloque la découverte automatique, entrez simplement l'adresse IP et le port `8765` affichés sur la fenêtre du compagnon PC dans **Réglages**.)*
 
 ---
 
-## Installation & Connexion Rapide
+## Fonctionnalités Clés
 
-1. **Côté PC** : Lancez `release/StreamDeckPerso-Setup.exe` (ou `python main_companion.py`). Attendez ~5 secondes que le voyant du compagnon passe au vert **`● Serveur Actif`**.
-2. **Côté Téléphone** : Installez `release/StreamDeckPerso.apk` sur votre téléphone Android connecté au **même réseau Wi-Fi** que votre PC.
-3. **Appairage par défaut** :
-   - **IP** : Adresse LAN du PC (ex. `192.168.1.5`)
-   - **Port** : `8765`
-   - **Code PIN** : `1234` (ou code secret / QR code du compagnon)
-
----
-
-## Historique détaillé des problèmes rencontrés et solutions
-
-Consultez le journal technique complet dans [HISTORIQUE_PROBLEMES.md](HISTORIQUE_PROBLEMES.md) qui documente tous les blocages rencontrés durant le développement (connexion WebSocket, Discord vs Chrome, lancement de l'`.exe` sans console, blocage Spotify *not responding*, mode plein écran) ainsi que leurs causes racines et correctifs exacts.
+* **Style Matériel Stream Deck v1.3.1 (« Pure Deck »)** : Touches strictement **carrées `1:1`** en mode Portrait (`3×4` ou `3×5`) comme en Paysage (`4×3` ou `5×3`), avec enfoncement tactile immédiat et retour haptique natif Android.
+* **Mode Plein Écran Immersif** : Masque en-tête, onglets, télémétrie et barres système Android tout en respectant les encoches (`2× Quitter` en haut à droite ou glissement depuis le bord supérieur pour sortir sans erreur).
+* **Navigation & Édition Tactile** : Swipe horizontal fluide entre pages, dossiers imbriqués avec touche `Retour`, multi-profils et tiroir **Bottom Sheet** pour personnaliser icône, couleur, libellé ou action.
+* **Contrôles Windows natifs & Télémétrie universelle** :
+  - **Pause/Lecture Vidéo Chrome/Edge** en arrière-plan (API Windows GSMTC).
+  - **Volume +/- & Sourdine Windows** précis via CoreAudio (`pycaw`).
+  - **Micro / Casque Discord** en arrière-plan (`Ctrl+Maj+F12` sans perturber le navigateur).
+  - **Lancement & Focus Spotify** garanti dans la session interactive (`WinSta0\Default`).
+  - **Bascule Bureau (`Win+D`)** & **325 actions** prêtes à l'emploi.
+  - **Monitoring CPU / GPU universel** : nom du processeur et des cartes graphiques (NVIDIA NVML, AMD Radeon ou Intel via compteurs PDH multilingues) lus dynamiquement sur chaque PC.
 
 ---
 
-## Compilation locale
+## Architecture du Dépôt
 
-### Compagnon Windows (.exe + Installateur)
+* `main_companion.py` — Point d'entrée Windows (Uvicorn + répondeur découverte UDP `8766` + mutex instance unique + Tray Tkinter).
+* `companion/` — Contrôleurs modulaires (`server.py`, `action_dispatcher.py`, `hardware_monitor.py`, `media_controller.py`, `audio_controller.py`, `discord_controller.py`, `spotify_controller.py`, `network_detector.py`, `tray_app.py`, `config.py`, `qr_manager.py`).
+* `actions_catalog.json` — Catalogue des 325 actions PC.
+* `android_app/` — Projet Android complet (`MainActivity.java` avec `AndroidBridge` haptique, plein écran immersif et découverte LAN native + interface WebView dans `app/src/main/assets/www/`).
+* `release/` — Installateur Windows `StreamDeckPerso-Setup.exe` et application `StreamDeckPerso.apk`.
+* `HISTORIQUE_PROBLEMES.md` — Journal technique complet des problèmes rencontrés et de leurs correctifs.
+
+---
+
+## Compiler depuis les sources (Développeurs)
+
+### Compagnon Windows
 ```powershell
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\pyinstaller.exe StreamDeckPerso.spec --noconfirm
-# Puis compilation Inno Setup via StreamDeckPerso.iss
+# Compiler ensuite StreamDeckPerso.iss avec Inno Setup 6
 ```
 
 ### Application Android (.apk)
-*Créez un fichier local `android_app/signing.properties` (ignoré par Git) contenant `storeFile`, `storePassword`, `keyAlias`, `keyPassword`, puis :*
+1. Configurez le SDK Android dans `android_app/local.properties` (`sdk.dir=...`).
+2. Pour une release signée, créez `android_app/signing.properties` (non suivi par Git) avec `storeFile`, `storePassword`, `keyAlias`, `keyPassword`.
+3. Exécutez :
 ```powershell
 cd android_app
-..\tools\gradle-8.5\bin\gradle.bat assembleRelease
+gradle assembleRelease
 ```

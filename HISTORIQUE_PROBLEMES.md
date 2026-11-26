@@ -88,3 +88,17 @@ Ce document recense de manière chronologique et technique l'ensemble des probl�
   * Passage à une grille matérielle stricte `1:1` (Portrait et Paysage) calculée dynamiquement via `ResizeObserver`.
   * En-tête minimaliste, tiroir d'édition tactile **Bottom Sheet**, profils/pages par swipe horizontal et dossiers imbriqués.
   * Pont natif Android `AndroidBridge` dans `MainActivity.java` pour retour haptique matériel instantané (`HapticFeedbackConstants` / `VibrationEffect`) et bascule plein écran système complète (`WindowInsetsControllerCompat`) avec double protection contre les sorties accidentelles (`2× Quitter` + glissement depuis le bord supérieur).
+
+---
+
+## 8. Portabilité universelle « Prêt à l'emploi sur tout PC & Téléphone » (v1.3.1)
+
+* **Problèmes identifiés pour un utilisateur tiers :**
+  1. L'application mobile utilisait par défaut l'IP `192.168.1.5` et ne testait que 7 IP fixes dans `autoDiscoverPC()`.
+  2. Le libellé GPU côté mobile forçait `"GeForce GTX 1650"` au lieu du GPU réel du PC, et le GPU intégré renvoyait une valeur fixe (`3.5%`).
+  3. Le log d'erreur fatal de `main_companion.py` écrivait vers `d:\StreamDeckPerso\startup_debug.log` (inexistant chez un tiers), `StreamDeckPerso.iss` utilisait des chemins absolus, et un double lancement de l'`.exe` pouvait créer deux processus en conflit sur le port `8765`.
+* **Correctifs :**
+  * **Découverte LAN zéro-configuration :** Ajout d'un répondeur UDP sur le port `8766` côté Windows (`main_companion.py`) couplé à `AndroidBridge.discoverPcAsync` côté Android (`MainActivity.java`) qui associe broadcast UDP + scan parallèle du sous-réseau Wi-Fi `/24` du téléphone dès le premier lancement (`localStorage` vierge) ou en cas de changement d'IP DHCP.
+  * **Télémétrie matérielle universelle :** `HardwareMonitor` lit désormais dynamiquement les cartes Intel / AMD / NVIDIA via le registre Windows et `win32pdh.AddEnglishCounter` (valide dans toutes les langues Windows), et `app.js` affiche le vrai nom de carte envoyé par le compagnon.
+  * **Robustesse PC :** Mutex Windows instance unique (`Local\StreamDeckPersoCompanionMutex`), logs centralisés dans `%APPDATA%\StreamDeckPerso`, presse-papiers natif `win32clipboard` (suppression de l'appel `powershell.exe`), et raccourci bureau coché par défaut dans `StreamDeckPerso.iss`.
+

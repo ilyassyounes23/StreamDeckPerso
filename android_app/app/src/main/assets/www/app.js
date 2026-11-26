@@ -59,11 +59,14 @@ class StreamDeckApp {
     this.toastTimeout = null;
     this._lastActionTimes = {};
 
-    // Preserved connection configuration
-    this.serverIp = localStorage.getItem("sd_ip") || window.location.hostname || "192.168.1.5";
+    // Connection configuration (starts empty on fresh install so auto-discovery configures it seamlessly)
+    const savedIp = localStorage.getItem("sd_ip");
+    this.serverIp = (savedIp && savedIp.trim()) ? savedIp.trim() : "";
     this.serverPort = localStorage.getItem("sd_port") || "8765";
     this.serverSecret = localStorage.getItem("sd_secret") || "1234";
     this.pcName = "PC Windows";
+    this._discoverySilent = false;
+    this._reconnectAttempts = 0;
 
     // Catalog & preserved Favorites + Preferences
     this.catalog = [];
@@ -147,8 +150,9 @@ class StreamDeckApp {
     if (this.serverIp && this.serverSecret) {
       this.connectWebSocket();
     } else {
-      this.setConnectionState("unconfigured", "Non configuré");
-      this.showConfigStatus("info", "Veuillez entrer l'IP et le code secret affichés sur votre PC.");
+      this.setConnectionState("connecting", "Recherche PC…");
+      this.showConfigStatus("info", "Recherche automatique du PC sur votre réseau Wi-Fi...");
+      this.autoDiscoverPC(true);
     }
   }
 
@@ -1421,6 +1425,14 @@ class StreamDeckApp {
   scheduleReconnect() {
     if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
     if (this.authFailed) return;
+    this._reconnectAttempts = (this._reconnectAttempts || 0) + 1;
+
+    // Si l'IP précédente ne répond plus (ex. changement DHCP ou PC différent), relancer la détection native discrètement
+    if (!this.isSettingsDirty && this._reconnectAttempts % 3 === 0 && window.AndroidBridge && typeof window.AndroidBridge.discoverPcAsync === "function") {
+      this._discoverySilent = true;
+      window.AndroidBridge.discoverPcAsync(parseInt(this.serverPort || "8765", 10) || 8765);
+    }
+
     this.reconnectTimer = setTimeout(() => this.connectWebSocket(), 3000);
   }
 
@@ -1434,6 +1446,7 @@ class StreamDeckApp {
 
     if (stateKey === "connected") {
       this.isConnected = true;
+      this._reconnectAttempts = 0;
       if (pill) pill.className = "badge-connected";
       if (banner) banner.classList.add("hidden");
       if (buildComp) buildComp.textContent = `Connecté (${this.pcName})`;
@@ -1638,14 +1651,23 @@ class StreamDeckApp {
       if (gpuP) gpuP.textContent = gval.toFixed(1);
       if (gpuB) gpuB.style.width = Math.min(100, Math.max(0, gval)) + "%";
 
-      const isNvidia = gpu.id === "dedicated";
-      if (gpuToggleLabel) gpuToggleLabel.textContent = isNvidia ? "NVIDIA" : "Intel";
-      if (gpuN) gpuN.textContent = isNvidia ? "GeForce GTX 1650" : "Intel UHD Graphics";
+      const isDedicated = gpu.id === "dedicated";
+      const cleanGpuBadge = (rawName) => {
+        if (!rawName) return isDedicated ? "GPU 1" : "GPU 2";
+        const l = rawName.toLowerCase();
+        if (l.includes("nvidia")) return "NVIDIA";
+        if (l.includes("amd") || l.includes("radeon")) return "AMD";
+        if (l.includes("intel")) return "Intel";
+        return isDedicated ? "GPU Dédié" : "GPU Intégré";
+      };
+
+      if (gpuToggleLabel) gpuToggleLabel.textContent = cleanGpuBadge(gpu.name);
+      if (gpuN) gpuN.textContent = gpu.name || (isDedicated ? "GPU Dédiée" : "GPU Intégrée");
       if (gpuV) {
-        if (isNvidia && gpu.vram_used_mb !== undefined) {
+        if (gpu.vram_used_mb !== undefined && gpu.vram_total_mb) {
           gpuV.textContent = `${gpu.vram_used_mb}/${gpu.vram_total_mb} Mo`;
         } else {
-          gpuV.textContent = gpu.status_label || "Partagée";
+          gpuV.textContent = gpu.status_label || (isDedicated ? "Dédiée" : "Intégrée");
         }
       }
     }
@@ -1660,11 +1682,15 @@ class StreamDeckApp {
   togglePreferredGpu() {
     this.preferredGpu = this.preferredGpu === "dedicated" ? "integrated" : "dedicated";
     localStorage.setItem("sd_pref_gpu", this.preferredGpu);
+    const matching = (this.latestStats?.gpus || []).find(g => g.id === this.preferredGpu);
+    const displayName = matching?.name || (this.preferredGpu === "dedicated" ? "GPU Dédiée" : "GPU Intégrée");
     const lbl = document.getElementById("gpu-toggle-label");
-    if (lbl) lbl.textContent = this.preferredGpu === "dedicated" ? "NVIDIA" : "Intel";
+    if (lbl) {
+      const l = displayName.toLowerCase();
+      lbl.textContent = l.includes("nvidia") ? "NVIDIA" : (l.includes("amd") || l.includes("radeon") ? "AMD" : (l.includes("intel") ? "Intel" : (this.preferredGpu === "dedicated" ? "GPU 1" : "GPU 2")));
+    }
     this.updatePreferredSelects();
-    const name = this.preferredGpu === "dedicated" ? "NVIDIA GeForce" : "Intel UHD";
-    this.showToast(`Affichage basculé sur : ${name}`, "info");
+    this.showToast(`Affichage GPU : ${displayName}`, "info");
     if (this.isConnected && this.ws) {
       this.ws.send(JSON.stringify({
         type: "action",
@@ -1942,43 +1968,82 @@ class StreamDeckApp {
     }
   }
 
-  async autoDiscoverPC() {
-    this.showToast("Recherche du PC…", "info");
-    this.showConfigStatus("info", "Recherche automatique du PC sur le réseau local...");
-
-    const candidates = [
-      this.serverIp || "192.168.1.5",
-      "192.168.1.5", "192.168.1.15", "192.168.1.2",
-      "192.168.1.10", "192.168.1.20", "192.168.0.5", "127.0.0.1"
-    ];
-    const uniqueCandidates = [...new Set(candidates)];
-    const port = this.serverPort || "8765";
-
-    for (const ip of uniqueCandidates) {
+  onNativeDiscoveryResult(rawJson) {
+    const silent = this._discoverySilent;
+    this._discoverySilent = false;
+    if (rawJson) {
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 1200);
+        const data = typeof rawJson === "string" ? JSON.parse(rawJson) : rawJson;
+        if (data && data.ip) {
+          this.serverIp = data.ip;
+          if (data.port) this.serverPort = String(data.port);
+          if (data.pin && !localStorage.getItem("sd_secret")) {
+            this.serverSecret = data.pin;
+          } else if (!this.serverSecret) {
+            this.serverSecret = data.pin || "1234";
+          }
+          this.saveConfig();
+          this.populateConfigInputs(true);
+          this.showConfigStatus("success", `PC trouvé : ${data.pc_name || "PC Windows"} (${this.serverIp}) ! Connexion...`);
+          this.showToast(`PC trouvé : ${data.pc_name || "PC Windows"} !`, "success");
+          this.connectWebSocket();
+          return;
+        }
+      } catch (e) {}
+    }
+
+    if (!this.isConnected) {
+      this.setConnectionState("disconnected", "PC non détecté");
+      this.showConfigStatus("error", "Aucun compagnon trouvé automatiquement sur ce Wi-Fi. Vérifiez que le compagnon PC est lancé et que vous avez autorisé le pare-feu Windows, ou entrez l'IP manuellement.");
+      if (!silent) this.showToast("PC introuvable sur le Wi-Fi", "error");
+    }
+  }
+
+  async autoDiscoverPC(silent = false) {
+    this._discoverySilent = !!silent;
+    if (!silent) this.showToast("Recherche du PC sur le Wi-Fi…", "info");
+    this.showConfigStatus("info", "Recherche automatique du compagnon sur votre réseau Wi-Fi...");
+
+    const port = parseInt(this.serverPort || "8765", 10) || 8765;
+
+    // 1. Sur Android : broadcast UDP 8766 + scan natif du sous-réseau réel /24 du téléphone
+    if (window.AndroidBridge && typeof window.AndroidBridge.discoverPcAsync === "function") {
+      window.AndroidBridge.discoverPcAsync(port);
+      return;
+    }
+
+    // 2. Fallback navigateur / Web : sondes parallèles rapides
+    const candidates = [
+      this.serverIp,
+      window.location.hostname,
+      "127.0.0.1",
+      "192.168.1.5", "192.168.1.10", "192.168.1.15", "192.168.1.20",
+      "192.168.0.10", "192.168.0.15", "192.168.0.5"
+    ].filter(Boolean);
+    const uniqueCandidates = [...new Set(candidates)];
+
+    const probe = async (ip) => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 1100);
+      try {
         const resp = await fetch(`http://${ip}:${port}/api/info`, { signal: controller.signal });
         clearTimeout(timeoutId);
         if (resp.ok) {
           const data = await resp.json();
           if (data && data.app_name) {
-            this.serverIp = data.ip || ip;
-            this.serverPort = String(data.port || port);
-            if (data.pin) this.serverSecret = data.pin;
-            this.saveConfig();
-            this.populateConfigInputs(true);
-            this.showConfigStatus("success", `PC trouvé : ${data.pc_name || "PC"} (${this.serverIp}) ! Connexion...`);
-            this.showToast(`PC trouvé : ${data.pc_name || "PC"} !`, "success");
-            this.connectWebSocket();
-            return;
+            data.ip = data.ip || ip;
+            return data;
           }
         }
-      } catch (e) {}
-    }
+      } catch (e) {
+        clearTimeout(timeoutId);
+      }
+      return null;
+    };
 
-    this.showConfigStatus("error", "PC introuvable automatiquement. Vérifiez que le compagnon est lancé sur votre PC et entrez l'IP manuellement.");
-    this.showToast("PC introuvable", "error");
+    const results = await Promise.all(uniqueCandidates.map(ip => probe(ip)));
+    const found = results.find(Boolean);
+    this.onNativeDiscoveryResult(found || null);
   }
 
   saveAndConnect() {

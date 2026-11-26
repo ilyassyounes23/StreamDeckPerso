@@ -54,7 +54,7 @@ async def get_server_info():
     ip = get_primary_lan_ip()
     return {
         "app_name": "StreamDeckPerso Companion",
-        "version": "1.2.3",
+        "version": "1.3.1",
         "pc_name": cfg.get("pc_name") or get_pc_name(),
         "ip": ip,
         "port": cfg.get("port", 8765),

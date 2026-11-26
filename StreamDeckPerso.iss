@@ -1,6 +1,6 @@
 ; Inno Setup Script for Stream Deck Perso Companion
 #define MyAppName "Stream Deck Perso"
-#define MyAppVersion "1.2.3"
+#define MyAppVersion "1.3.1"
 #define MyAppPublisher "StreamDeckPerso"
 #define MyAppExeName "StreamDeckPerso.exe"
 
@@ -12,7 +12,7 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
-OutputDir=d:\StreamDeckPerso\dist_installer
+OutputDir=dist_installer
 OutputBaseFilename=StreamDeckPerso-Setup
 Compression=lzma
 SolidCompression=yes
@@ -25,11 +25,11 @@ RestartApplications=no
 Name: "french"; MessagesFile: "compiler:Languages\French.isl"
 
 [Tasks]
-Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "startup"; Description: "Démarrer automatiquement avec Windows"; GroupDescription: "Options de démarrage :"
 
 [Files]
-Source: "d:\StreamDeckPerso\dist\StreamDeckPerso\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\StreamDeckPerso\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

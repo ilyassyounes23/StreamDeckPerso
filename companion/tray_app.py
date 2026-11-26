@@ -159,7 +159,7 @@ class CompanionWindow:
         btn_grid.columnconfigure(1, weight=1)
 
         # Status footer message
-        self.log_lbl = tk.Label(content, text="En attente de connexion Android...", font=("Segoe UI", 9), fg="#9CA3AF", bg="#121316")
+        self.log_lbl = tk.Label(content, text="En attente du téléphone (même Wi-Fi • autorisez le pare-feu Windows si demandé)", font=("Segoe UI", 9), fg="#9CA3AF", bg="#121316")
         self.log_lbl.pack(side="bottom", pady=4)
 
     def _update_qr_image(self):

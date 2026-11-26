@@ -222,8 +222,14 @@ class ActionDispatcher:
 
             elif mech == "clipboard_paste":
                 text = preset.get("text", "")
-                cmd = f"Set-Clipboard -Value \"{text}\""
-                subprocess.run(["powershell.exe", "-NoProfile", "-Command", cmd], creationflags=CREATE_NO_WINDOW)
+                # Copie directe via win32clipboard sans lancer de sous-processus PowerShell
+                import win32clipboard, win32con
+                win32clipboard.OpenClipboard()
+                try:
+                    win32clipboard.EmptyClipboard()
+                    win32clipboard.SetClipboardData(win32con.CF_UNICODETEXT, text)
+                finally:
+                    win32clipboard.CloseClipboard()
                 user32.keybd_event(0x11, 0, 0, 0)
                 user32.keybd_event(0x56, 0, 0, 0)
                 user32.keybd_event(0x56, 0, KEYEVENTF_KEYUP, 0)
