@@ -1,0 +1,33 @@
+﻿# Python & Virtual Environment
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# PyInstaller / Inno Setup build outputs
+dist/
+build/
+dist_installer/
+backup_release/
+
+# Secrets, keystores & personal pairing data
+*.jks
+signing.properties
+config.json
+release/pairing_qr.png
+
+# Local SDK, extracted APKs & toolchains (heavy binaries)
+tools/
+apk_extracted/
+android_app/.gradle/
+android_app/build/
+android_app/app/build/
+android_app/local.properties
+tmp_chrome/
+/assets/
+test_shot.png
+
+# Logs & IDE
+*.log
+.idea/
+.vscode/

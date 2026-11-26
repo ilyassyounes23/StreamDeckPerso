@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0D11">
+  <title>Stream Deck Perso</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+
+    <!-- MINIMALIST HARDWARE HEADER (Normal Mode Only) -->
+    <header id="main-header">
+      <div class="header-minimal-bar">
+        <!-- 1. Discrete Connection LED + PC Pill -->
+        <button type="button" id="conn-pill" class="badge-disconnected" onclick="app.openSettingsTab()" title="Paramètres de connexion">
+          <span class="status-dot"></span>
+          <span id="conn-text">Déconnecté</span>
+          <span id="pc-name-display" class="pc-name-tag"></span>
+        </button>
+
+        <!-- 2. Profile / Page Selector -->
+        <button type="button" id="profile-selector-btn" class="profile-pill" onclick="app.openProfileSheet()" title="Changer de profil ou de page">
+          <span id="profile-selector-label">Principal • P1/1</span>
+          <svg viewBox="0 0 24 24" class="icon-xs"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <!-- 3 & 4. Edit Mode Toggle + Pure Deck Fullscreen Button -->
+        <div class="header-actions">
+          <button type="button" id="btn-edit-mode" class="btn-hw-pill" title="Mode Édition / Utilisation" onclick="app.toggleEditMode()">
+            <svg viewBox="0 0 24 24" class="icon-sm"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span class="pill-label">Édition</span>
+          </button>
+
+          <button type="button" id="btn-fullscreen" class="btn-hw-pill btn-fullscreen-trigger" title="Mode Plein Écran Pure Deck" onclick="app.enterFullscreen()">
+            <svg viewBox="0 0 24 24" class="icon-sm">
+              <polyline points="15 3 21 3 21 9"/>
+              <polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/>
+              <line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Disconnection Alert Banner (Normal Mode Only) -->
+    <div id="offline-banner" class="offline-alert hidden" onclick="app.openSettingsTab()">
+      <span>Connexion au PC perdue • Reconnexion automatique en cours…</span>
+    </div>
+
+    <!-- MAIN DECK VIEW -->
+    <main id="view-dashboard" class="view-section active">
+      <div class="dashboard-stage">
+
+        <!-- COMPACT LIVE TELEMETRY STRIP (Hidden cleanly in Pure Deck mode) -->
+        <section id="telemetry-strip" class="telemetry-strip">
+          <!-- CPU -->
+          <div class="telem-pill" id="card-cpu" onclick="app.showMiniHistory('cpu')">
+            <div class="telem-top">
+              <span class="telem-tag">CPU</span>
+              <span id="cpu-name" class="telem-hw">Core i7</span>
+              <span class="telem-val"><strong id="cpu-percent">--</strong><small>%</small></span>
+            </div>
+            <div class="telem-track">
+              <div id="cpu-bar" class="telem-fill cpu-fill" style="width: 0%"></div>
+            </div>
+            <span id="cpu-core-info" class="sr-only"></span>
+          </div>
+
+          <!-- GPU -->
+          <div class="telem-pill" id="card-gpu" onclick="app.showMiniHistory('gpu')">
+            <div class="telem-top">
+              <button type="button" class="btn-gpu-toggle" onclick="event.stopPropagation(); app.togglePreferredGpu()" title="Changer de carte graphique">
+                <span id="gpu-toggle-label">NVIDIA</span>
+                <span class="gpu-switch-icon">⇄</span>
+              </button>
+              <span id="gpu-vram" class="telem-hw">VRAM: --</span>
+              <span class="telem-val"><strong id="gpu-percent">--</strong><small>%</small></span>
+            </div>
+            <div class="telem-track">
+              <div id="gpu-bar" class="telem-fill gpu-fill" style="width: 0%"></div>
+            </div>
+            <span id="gpu-name" class="sr-only">GeForce GTX 1650</span>
+          </div>
+        </section>
+
+        <!-- HARDWARE STREAM DECK CHASSIS -->
+        <section id="deck-chassis" class="deck-chassis">
+          <!-- Subtle bezel hardware screws / accents -->
+          <span class="bezel-rivet tl"></span>
+          <span class="bezel-rivet tr"></span>
+          <span class="bezel-rivet bl"></span>
+          <span class="bezel-rivet br"></span>
+
+          <!-- Folder Breadcrumb (only visible when navigated inside a Folder key) -->
+          <div id="folder-bar" class="folder-bar hidden">
+            <button type="button" class="btn-folder-back" onclick="app.exitFolder()">
+              <svg viewBox="0 0 24 24" class="icon-sm"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>Retour</span>
+            </button>
+            <span id="folder-title" class="folder-name">Dossier</span>
+          </div>
+
+          <!-- Horizontal Swipe Viewport -->
+          <div id="pages-viewport" class="pages-viewport">
+            <div id="pages-track" class="pages-track">
+              <!-- Square 1:1 keycap pages rendered dynamically by app.js -->
+            </div>
+          </div>
+
+          <!-- Stream Deck Illuminated Page Dots -->
+          <div id="page-dots-bar" class="page-dots-bar">
+            <div id="page-dots" class="page-dots"></div>
+            <button type="button" id="btn-add-page-inline" class="btn-add-page hidden" onclick="app.addPageAndSwitch()">+ Page</button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- CATALOG VIEW (325 actions preserved) -->
+    <section id="view-catalog" class="view-section scrollable-view">
+      <div class="catalog-toolbar">
+        <div class="search-box-wrap">
+          <svg viewBox="0 0 24 24" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="catalog-search" placeholder="Rechercher parmi 325 actions…" oninput="app.filterCatalog()">
+        </div>
+        <div id="catalog-categories" class="category-chips">
+          <!-- Categories chips rendered by JS -->
+        </div>
+      </div>
+      <div id="catalog-cards-grid" class="catalog-grid">
+        <!-- Catalog items rendered by JS -->
+      </div>
+    </section>
+
+    <!-- SETTINGS VIEW (100% existing fields & pairing preserved) -->
+    <section id="view-settings" class="view-section scrollable-view">
+      <div class="settings-container">
+        <div class="settings-header-row">
+          <h2>Paramètres & Appairage</h2>
+        </div>
+
+        <!-- VERSION & BUILD INFO -->
+        <div class="settings-card">
+          <h3>Informations Système & Builds</h3>
+          <div class="info-row">
+            <span>Application Android (APK) :</span>
+            <strong id="build-android-info" style="color: var(--accent-cyan);">v1.3.0 (Build 8)</strong>
+          </div>
+          <div class="info-row">
+            <span>Compagnon Windows connecté :</span>
+            <strong id="build-companion-info" style="color: #10B981;">Non connecté</strong>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Connexion au PC</h3>
+          <div id="cfg-status-message" class="cfg-status-box hidden"></div>
+          <div class="form-group">
+            <label>Adresse IP du PC Windows :</label>
+            <input type="text" id="cfg-ip" placeholder="192.168.1.5" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="app.onInputFocus()" oninput="app.onInputChanged()">
+          </div>
+          <div class="form-group">
+            <label>Port :</label>
+            <input type="number" id="cfg-port" value="8765" autocomplete="off" onfocus="app.onInputFocus()" oninput="app.onInputChanged()">
+          </div>
+          <div class="form-group">
+            <label>Code PIN ou Secret :</label>
+            <div class="input-with-button">
+              <input type="text" id="cfg-secret" value="1234" placeholder="Code PIN (1234)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="app.onInputFocus()" oninput="app.onInputChanged()">
+              <button type="button" class="btn-paste" onclick="app.pasteSecret()">📋 Coller</button>
+            </div>
+            <div class="hint-text">💡 PIN par défaut : <strong>1234</strong> (ou le code 32 car. du compagnon)</div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="app.saveAndConnect()">Sauvegarder & Connecter</button>
+            <button type="button" class="btn-secondary" onclick="app.autoDiscoverPC()">🔍 Détecter mon PC</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Préférences Multimédia & Matériel</h3>
+          <div class="form-group">
+            <label>Navigateur prioritaire pour Pause/Lecture :</label>
+            <select id="cfg-browser" onchange="app.updatePreferredBrowser()">
+              <option value="chrome">Google Chrome (Recommandé)</option>
+              <option value="msedge">Microsoft Edge</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Carte graphique affichée sur l'accueil :</label>
+            <select id="cfg-gpu" onchange="app.updatePreferredGpu()">
+              <option value="dedicated">NVIDIA GeForce GTX 1650 (Dédiée)</option>
+              <option value="integrated">Intel(R) UHD Graphics (Intégrée)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Guide Raccourci Discord</h3>
+          <p class="settings-hint">Pour couper votre micro quand Discord est en arrière-plan, configurez le raccourci dans Discord :</p>
+          <div class="guide-box">
+            <div class="guide-step">1. Ouvrez <strong>Paramètres Discord ⚙️</strong> &gt; <strong>Raccourcis clavier</strong>.</div>
+            <div class="guide-step">2. Cliquez sur <strong>Ajouter un raccourci</strong>.</div>
+            <div class="guide-step">3. Action : <strong>Basculer la coupure micro</strong>.</div>
+            <div class="guide-step">4. Touche : appuyez sur <strong>Ctrl + Maj + F12</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM TABS DOCK (Normal Mode Only — Hidden in Pure Deck Fullscreen) -->
+    <nav id="bottom-tabs" class="bottom-tabs">
+      <button type="button" id="tab-dashboard" class="tab-btn active" onclick="app.switchTab('dashboard')">
+        <svg viewBox="0 0 24 24" class="icon"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Deck</span>
+      </button>
+      <button type="button" id="tab-catalog" class="tab-btn" onclick="app.switchTab('catalog')">
+        <svg viewBox="0 0 24 24" class="icon"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>Catalogue (<span id="cat-count">325</span>)</span>
+      </button>
+      <button type="button" id="tab-settings" class="tab-btn" onclick="app.switchTab('settings')">
+        <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Réglages</span>
+      </button>
+    </nav>
+
+    <!-- PURE DECK SAFE EXIT CONTROLS (Visible Only in Fullscreen Mode) -->
+    <div id="pure-deck-top-swipe" class="pure-deck-swipe-zone hidden"></div>
+    <button type="button" id="pure-deck-unlock-btn" class="pure-deck-unlock-btn hidden" title="Double-tap pour quitter le plein écran">
+      <svg viewBox="0 0 24 24" class="icon-xs">
+        <polyline points="4 14 10 14 10 20"/>
+        <polyline points="20 10 14 10 14 4"/>
+        <line x1="14" y1="10" x2="21" y2="3"/>
+        <line x1="3" y1="21" x2="10" y2="14"/>
+      </svg>
+      <span>2× Quitter</span>
+    </button>
+
+    <!-- KEY EDITOR BOTTOM SHEET -->
+    <div id="key-editor-backdrop" class="sheet-backdrop hidden" onclick="app.closeKeyEditor()"></div>
+    <aside id="key-editor-sheet" class="bottom-sheet hidden" aria-hidden="true">
+      <div class="sheet-handle-bar" onclick="app.closeKeyEditor()">
+        <span class="sheet-handle"></span>
+      </div>
+      <div class="sheet-header">
+        <h3>Configurer la touche</h3>
+        <button type="button" class="btn-close-sheet" onclick="app.closeKeyEditor()">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <!-- Live 1:1 Keycap Preview + Reorder controls -->
+        <div class="editor-preview-row">
+          <div id="editor-key-preview" class="keycap preview-keycap">
+            <div class="keycap-face">
+              <div class="key-icon" id="preview-icon"></div>
+              <div class="key-text">
+                <span class="key-label" id="preview-label">Touche</span>
+                <span class="key-sub" id="preview-sub"></span>
+              </div>
+            </div>
+          </div>
+          <div class="editor-quick-move">
+            <span class="field-caption">Position sur la page</span>
+            <div class="move-btn-pair">
+              <button type="button" class="btn-move" onclick="app.moveEditedKey(-1)" title="Déplacer avant">◀ Reculer</button>
+              <button type="button" class="btn-move" onclick="app.moveEditedKey(1)" title="Déplacer après">Avancer ▶</button>
+            </div>
+            <button type="button" class="btn-clear-slot" onclick="app.clearEditedKey()">🗑 Vider cette touche</button>
+          </div>
+        </div>
+
+        <!-- Label & Sub-label -->
+        <div class="sheet-row-2">
+          <div class="form-group">
+            <label>Libellé :</label>
+            <input type="text" id="edit-key-label" maxlength="24" placeholder="Nom court…" oninput="app.updateEditorPreview()">
+          </div>
+          <div class="form-group">
+            <label>Sous-texte (optionnel) :</label>
+            <input type="text" id="edit-key-sub" maxlength="24" placeholder="Ex: En fond" oninput="app.updateEditorPreview()">
+          </div>
+        </div>
+
+        <!-- Key Type & Action Selector -->
+        <div class="form-group">
+          <label>Action assignée :</label>
+          <div class="action-picker-summary">
+            <span id="edit-selected-action-name">Aucune action</span>
+            <button type="button" class="btn-toggle-picker" onclick="app.toggleEditorActionSearch()">Choisir…</button>
+          </div>
+          <div class="type-pills">
+            <button type="button" id="edit-type-action" class="mini-pill active" onclick="app.setEditorKeyKind('action')">⚡ Action PC</button>
+            <button type="button" id="edit-type-folder" class="mini-pill" onclick="app.setEditorKeyKind('folder')">📁 Dossier</button>
+          </div>
+          <div id="edit-action-browser" class="editor-action-browser hidden">
+            <input type="text" id="edit-action-search" placeholder="Chercher dans les 325 actions…" oninput="app.renderEditorActionList()">
+            <div id="edit-action-list" class="editor-action-list"></div>
+          </div>
+        </div>
+
+        <!-- Color Accent Swatches -->
+        <div class="form-group">
+          <label>Couleur de finition :</label>
+          <div id="edit-color-swatches" class="color-swatches"></div>
+        </div>
+
+        <!-- Vector Icon Picker -->
+        <div class="form-group">
+          <label>Icône de la touche :</label>
+          <div id="edit-icon-grid" class="icon-picker-grid"></div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button type="button" class="btn-secondary" onclick="app.closeKeyEditor()">Annuler</button>
+        <button type="button" class="btn-primary" onclick="app.saveKeyEditor()">Enregistrer</button>
+      </div>
+    </aside>
+
+    <!-- PROFILE & PAGE MANAGER BOTTOM SHEET -->
+    <div id="profile-sheet-backdrop" class="sheet-backdrop hidden" onclick="app.closeProfileSheet()"></div>
+    <aside id="profile-sheet" class="bottom-sheet hidden" aria-hidden="true">
+      <div class="sheet-handle-bar" onclick="app.closeProfileSheet()">
+        <span class="sheet-handle"></span>
+      </div>
+      <div class="sheet-header">
+        <h3>Profils, Pages & Grille</h3>
+        <button type="button" class="btn-close-sheet" onclick="app.closeProfileSheet()">&times;</button>
+      </div>
+      <div class="sheet-body">
+        <div class="form-group">
+          <label>Profil actif :</label>
+          <div id="profile-list" class="profile-chips-list"></div>
+          <div class="input-with-button" style="margin-top: 6px;">
+            <input type="text" id="new-profile-name" maxlength="20" placeholder="Nouveau profil (ex: Stream)">
+            <button type="button" class="btn-paste" onclick="app.createNewProfile()">+ Créer</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pages du profil :</label>
+          <div id="profile-pages-list" class="profile-pages-list"></div>
+          <button type="button" class="btn-secondary" style="margin-top: 6px; width: 100%;" onclick="app.addPageAndSwitch()">+ Ajouter une page</button>
+        </div>
+
+        <div class="form-group">
+          <label>Format de la grille matérielle (1:1) :</label>
+          <div class="density-options">
+            <button type="button" id="density-12" class="density-btn active" onclick="app.setGridLayoutPreset('3x4')">
+              <strong>12 touches</strong>
+              <span>Portrait 3×4 • Paysage 4×3</span>
+            </button>
+            <button type="button" id="density-15" class="density-btn" onclick="app.setGridLayoutPreset('3x5')">
+              <strong>15 touches (MK.2)</strong>
+              <span>Portrait 3×5 • Paysage 5×3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <button type="button" class="btn-primary" style="width: 100%;" onclick="app.closeProfileSheet()">Fermer</button>
+      </div>
+    </aside>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- MINI HISTORY MODAL (CPU/GPU) -->
+    <div id="history-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h3 id="modal-history-title">Historique Mesure</h3>
+            <span id="modal-history-device" class="modal-subtitle"></span>
+          </div>
+          <button type="button" class="btn-close" onclick="app.hideModal('history-modal')">&times;</button>
+        </div>
+        <div class="modal-content">
+          <canvas id="history-canvas" width="340" height="160"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

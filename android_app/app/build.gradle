@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.streamdeck.perso'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.streamdeck.perso"
+        minSdk 24
+        targetSdk 34
+        versionCode 8
+        versionName "1.3.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        release {
+            // Load release keystore credentials from local git-ignored signing.properties or env vars
+            def signingPropsFile = rootProject.file("signing.properties")
+            def props = new Properties()
+            if (signingPropsFile.exists()) {
+                signingPropsFile.withInputStream { props.load(it) }
+            }
+            def ksPath = props.getProperty("storeFile", System.getenv("SD_KEYSTORE_PATH") ?: "")
+            if (ksPath) {
+                storeFile file(ksPath)
+            }
+            storePassword props.getProperty("storePassword", System.getenv("SD_KEYSTORE_PASS") ?: "")
+            keyAlias props.getProperty("keyAlias", System.getenv("SD_KEY_ALIAS") ?: "streamdeckperso")
+            keyPassword props.getProperty("keyPassword", System.getenv("SD_KEY_PASS") ?: "")
+        }
+    }
+
+    buildTypes {
+        release {
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.webkit:webkit:1.10.0'
+}

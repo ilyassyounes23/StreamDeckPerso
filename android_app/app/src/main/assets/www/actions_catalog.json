@@ -1,0 +1,4781 @@
+[
+  {
+    "id": "act_001",
+    "category": "multimedia",
+    "title": "Pause / Lecture Vidéo Globale",
+    "description": "Met en pause ou relance la vidéo dans Chrome/Edge en arrière-plan",
+    "source": "GSMTC Windows / Chromium media sessions",
+    "practical_interest": "Contrôler sa vidéo sans quitter son jeu ou son document",
+    "mechanism": "gsmtc_media",
+    "status": "ready",
+    "prerequisites": "Navigateur avec média actif",
+    "preset_data": {
+      "action": "toggle_pause"
+    }
+  },
+  {
+    "id": "act_002",
+    "category": "multimedia",
+    "title": "Lancer Spotify",
+    "description": "Ouvre ou ramène au premier plan l'application Spotify de bureau ou MS Store",
+    "source": "Spotify Desktop / WindowsApp",
+    "practical_interest": "Démarrer la musique d'un toucher sans chercher l'icône",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Spotify installé",
+    "preset_data": {
+      "app": "spotify"
+    }
+  },
+  {
+    "id": "act_003",
+    "category": "multimedia",
+    "title": "Piste suivante Spotify/Média",
+    "description": "Passe à la chanson ou vidéo suivante",
+    "source": "Windows Media Keys (VK_MEDIA_NEXT_TRACK)",
+    "practical_interest": "Changer de musique en plein jeu ou pendant le travail",
+    "mechanism": "media_key",
+    "status": "ready",
+    "prerequisites": "Lecteur média actif",
+    "preset_data": {
+      "key": "next"
+    }
+  },
+  {
+    "id": "act_004",
+    "category": "multimedia",
+    "title": "Piste précédente Spotify/Média",
+    "description": "Revient au début du morceau ou au morceau précédent",
+    "source": "Windows Media Keys (VK_MEDIA_PREV_TRACK)",
+    "practical_interest": "Réécouter un morceau immédiatement",
+    "mechanism": "media_key",
+    "status": "ready",
+    "prerequisites": "Lecteur média actif",
+    "preset_data": {
+      "key": "prev"
+    }
+  },
+  {
+    "id": "act_005",
+    "category": "multimedia",
+    "title": "Reculer de 10s sur YouTube",
+    "description": "Envoie la touche J ou flèche gauche au navigateur média",
+    "source": "Reddit r/StreamDeck setup 'YouTube quick controls'",
+    "practical_interest": "Réécouter un passage mal compris dans un tutoriel ou podcast",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur actif",
+    "preset_data": {
+      "hotkey": "j"
+    }
+  },
+  {
+    "id": "act_006",
+    "category": "multimedia",
+    "title": "Avancer de 10s sur YouTube",
+    "description": "Envoie la touche L ou flèche droite au navigateur média",
+    "source": "Reddit r/StreamDeck setup 'YouTube quick controls'",
+    "practical_interest": "Sauter une intro ou un sponsor rapidement",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur actif",
+    "preset_data": {
+      "hotkey": "l"
+    }
+  },
+  {
+    "id": "act_007",
+    "category": "multimedia",
+    "title": "Plein écran Vidéo",
+    "description": "Bascule la vidéo ou le navigateur en mode plein écran (touche F)",
+    "source": "Reddit r/elgato workflow",
+    "practical_interest": "Passer instantanément en mode cinéma",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "Lecteur vidéo actif",
+    "preset_data": {
+      "hotkey": "f"
+    }
+  },
+  {
+    "id": "act_008",
+    "category": "multimedia",
+    "title": "Sous-titres YouTube (C)",
+    "description": "Active ou désactive les sous-titres automatiques",
+    "source": "YouTube keyboard controls profile",
+    "practical_interest": "Comprendre une vidéo dans une langue étrangère sans souris",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube ouvert",
+    "preset_data": {
+      "hotkey": "c"
+    }
+  },
+  {
+    "id": "act_009",
+    "category": "multimedia",
+    "title": "Vitesse de lecture 1.5x",
+    "description": "Accélère la lecture vidéo YouTube/VLC",
+    "source": "Elgato Marketplace Productivity profile",
+    "practical_interest": "Consommer plus rapidement conférences et cours",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube/VLC",
+    "preset_data": {
+      "hotkey": "shift_dot"
+    }
+  },
+  {
+    "id": "act_010",
+    "category": "multimedia",
+    "title": "Vitesse de lecture 1.0x",
+    "description": "Rétablit la vitesse normale de lecture",
+    "source": "Reddit r/StreamDeck speed controls",
+    "practical_interest": "Revenir au tempo normal après une accélération",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube/VLC",
+    "preset_data": {
+      "hotkey": "reset_speed"
+    }
+  },
+  {
+    "id": "act_011",
+    "category": "multimedia",
+    "title": "Lancer VLC Media Player",
+    "description": "Ouvre le lecteur multimédia local VLC",
+    "source": "awesome-stream-deck application launcher",
+    "practical_interest": "Lancer rapidement un film ou une vidéo locale",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "VLC installé",
+    "preset_data": {
+      "exe": "vlc.exe"
+    }
+  },
+  {
+    "id": "act_012",
+    "category": "multimedia",
+    "title": "Pause / Lecture VLC",
+    "description": "Contrôle la lecture dédiée de VLC en arrière-plan",
+    "source": "VLC HTTP API / Global hotkeys",
+    "practical_interest": "Mettre en pause son film sans alt-tab",
+    "mechanism": "media_key",
+    "status": "ready",
+    "prerequisites": "VLC ouvert",
+    "preset_data": {
+      "key": "play_pause"
+    }
+  },
+  {
+    "id": "act_013",
+    "category": "multimedia",
+    "title": "Ouvrir YouTube Music",
+    "description": "Ouvre le service web YouTube Music dans le navigateur",
+    "source": "Web shortcuts collection",
+    "practical_interest": "Accéder directement à ses playlists YouTube",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur installé",
+    "preset_data": {
+      "url": "https://music.youtube.com"
+    }
+  },
+  {
+    "id": "act_014",
+    "category": "multimedia",
+    "title": "Ouvrir Netflix",
+    "description": "Lance l'application ou le portail Netflix",
+    "source": "Reddit r/battlestations media profiles",
+    "practical_interest": "Démarrer sa série préférée d'un clic",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.netflix.com"
+    }
+  },
+  {
+    "id": "act_015",
+    "category": "multimedia",
+    "title": "Ouvrir Twitch",
+    "description": "Ouvre la page d'accueil ou de suivi Twitch",
+    "source": "Twitch viewer deck profiles",
+    "practical_interest": "Vérifier les streamers suivis en direct",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.twitch.tv"
+    }
+  },
+  {
+    "id": "act_016",
+    "category": "multimedia",
+    "title": "Ouvrir Deezer",
+    "description": "Ouvre Deezer Web ou Desktop",
+    "source": "Music deck preset",
+    "practical_interest": "Accéder à sa bibliothèque Deezer",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.deezer.com"
+    }
+  },
+  {
+    "id": "act_017",
+    "category": "multimedia",
+    "title": "Like Morceau Spotify",
+    "description": "Ajoute le morceau en cours d'écoute aux Titres likés",
+    "source": "Spotify Web API / Desktop plugin",
+    "practical_interest": "Sauvegarder un morceau découvert sans interrompre sa tâche",
+    "mechanism": "spotify_api",
+    "status": "backlog",
+    "prerequisites": "Compte Spotify associé",
+    "preset_data": {}
+  },
+  {
+    "id": "act_018",
+    "category": "multimedia",
+    "title": "Sélecteur de Session Multimédia",
+    "description": "Affiche la liste des navigateurs/lecteurs pour choisir la cible",
+    "source": "Windows GSMTC manager",
+    "practical_interest": "Lever l'ambiguïté si Edge, Chrome et Spotify tournent simultanément",
+    "mechanism": "gsmtc_selector",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {}
+  },
+  {
+    "id": "act_019",
+    "category": "multimedia",
+    "title": "Mini-lecteur PiP (Picture in Picture)",
+    "description": "Bascule la vidéo active en fenêtre flottante Picture-in-Picture",
+    "source": "Chrome Extension / Media shortcut",
+    "practical_interest": "Garder un oeil sur un match ou un stream en travaillant",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "Chrome/Edge",
+    "preset_data": {
+      "hotkey": "pip"
+    }
+  },
+  {
+    "id": "act_020",
+    "category": "multimedia",
+    "title": "Ouvrir Disney+",
+    "description": "Accès direct au portail Disney+",
+    "source": "Streaming profiles",
+    "practical_interest": "Lancer un dessin animé ou film",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.disneyplus.com"
+    }
+  },
+  {
+    "id": "act_021",
+    "category": "multimedia",
+    "title": "Ouvrir Prime Video",
+    "description": "Accès direct à Amazon Prime Video",
+    "source": "Streaming profiles",
+    "practical_interest": "Accéder au catalogue Prime Video",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.primevideo.com"
+    }
+  },
+  {
+    "id": "act_022",
+    "category": "multimedia",
+    "title": "Mode Théâtre YouTube",
+    "description": "Bascule l'affichage YouTube en mode grand écran centré",
+    "source": "YouTube shortcut (T)",
+    "practical_interest": "Agrandir la vidéo sans passer en plein écran total",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube ouvert",
+    "preset_data": {
+      "hotkey": "t"
+    }
+  },
+  {
+    "id": "act_023",
+    "category": "multimedia",
+    "title": "Mode Mini-Lecteur YouTube (I)",
+    "description": "Réduit la vidéo dans le coin inférieur droit de YouTube",
+    "source": "YouTube shortcut (I)",
+    "practical_interest": "Naviguer dans YouTube tout en continuant l'écoute",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube ouvert",
+    "preset_data": {
+      "hotkey": "i"
+    }
+  },
+  {
+    "id": "act_024",
+    "category": "multimedia",
+    "title": "Rejouer depuis le début (0)",
+    "description": "Remet la vidéo au tout début (temps 0:00)",
+    "source": "YouTube numpad shortcuts",
+    "practical_interest": "Revoir une manipulation dès le début",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube ouvert",
+    "preset_data": {
+      "hotkey": "0"
+    }
+  },
+  {
+    "id": "act_025",
+    "category": "multimedia",
+    "title": "Aller à 50% de la vidéo (5)",
+    "description": "Saute directement au milieu de la vidéo",
+    "source": "YouTube numpad navigation",
+    "practical_interest": "Sauter les introductions longues",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "YouTube ouvert",
+    "preset_data": {
+      "hotkey": "5"
+    }
+  },
+  {
+    "id": "act_026",
+    "category": "multimedia",
+    "title": "Capture instantanée VLC",
+    "description": "Prend une capture d'écran nette de la frame vidéo actuelle",
+    "source": "VLC Hotkey (Shift+S)",
+    "practical_interest": "Extraire une image clé d'une vidéo locale",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VLC actif",
+    "preset_data": {
+      "keys": [
+        "shift",
+        "s"
+      ]
+    }
+  },
+  {
+    "id": "act_027",
+    "category": "multimedia",
+    "title": "Bascule piste audio VLC (B)",
+    "description": "Change la langue / piste audio dans VLC",
+    "source": "VLC keybind profile",
+    "practical_interest": "Passer d'une VF à une VO sans ouvrir les menus",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VLC actif",
+    "preset_data": {
+      "keys": [
+        "b"
+      ]
+    }
+  },
+  {
+    "id": "act_028",
+    "category": "multimedia",
+    "title": "Bascule sous-titres VLC (V)",
+    "description": "Active, désactive ou change la piste de sous-titres VLC",
+    "source": "VLC keybind profile",
+    "practical_interest": "Activer rapidement les sous-titres lors d'un dialogue inaudible",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VLC actif",
+    "preset_data": {
+      "keys": [
+        "v"
+      ]
+    }
+  },
+  {
+    "id": "act_029",
+    "category": "multimedia",
+    "title": "Synchronisation audio +50ms VLC",
+    "description": "Décale l'audio pour corriger une désynchronisation",
+    "source": "VLC audio delay hotkey (K)",
+    "practical_interest": "Corriger un décalage son/image immédiatement",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VLC actif",
+    "preset_data": {
+      "keys": [
+        "k"
+      ]
+    }
+  },
+  {
+    "id": "act_030",
+    "category": "multimedia",
+    "title": "Synchronisation audio -50ms VLC",
+    "description": "Avance l'audio pour corriger un décalage",
+    "source": "VLC audio delay hotkey (J)",
+    "practical_interest": "Ajuster la synchro labiale",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VLC actif",
+    "preset_data": {
+      "keys": [
+        "j"
+      ]
+    }
+  },
+  {
+    "id": "act_031",
+    "category": "multimedia",
+    "title": "Ouvrir SoundCloud",
+    "description": "Accès direct au portail musical SoundCloud",
+    "source": "Web bookmarks deck",
+    "practical_interest": "Écouter des sets et remix exclusifs",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://soundcloud.com"
+    }
+  },
+  {
+    "id": "act_032",
+    "category": "multimedia",
+    "title": "Lancer Audacity",
+    "description": "Ouvre l'éditeur audio Audacity",
+    "source": "Podcaster stream deck profiles",
+    "practical_interest": "Démarrer rapidement un montage audio",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Audacity installé",
+    "preset_data": {
+      "exe": "audacity.exe"
+    }
+  },
+  {
+    "id": "act_033",
+    "category": "multimedia",
+    "title": "Ouvrir Apple Music Web",
+    "description": "Accès à la bibliothèque Apple Music",
+    "source": "Streaming presets",
+    "practical_interest": "Écouter son catalogue Apple Music sous Windows",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://music.apple.com"
+    }
+  },
+  {
+    "id": "act_034",
+    "category": "multimedia",
+    "title": "Stop Média Global",
+    "description": "Arrête complètement la lecture multimédia",
+    "source": "Windows Media Keys (VK_MEDIA_STOP)",
+    "practical_interest": "Couper immédiatement toute source sonore",
+    "mechanism": "media_key",
+    "status": "ready",
+    "prerequisites": "Média actif",
+    "preset_data": {
+      "key": "stop"
+    }
+  },
+  {
+    "id": "act_035",
+    "category": "multimedia",
+    "title": "Mémoriser Lecteur Préféré",
+    "description": "Enregistre Chrome ou Edge comme lecteur prioritaire pour la pause",
+    "source": "Paramètre compagnon Stream Deck",
+    "practical_interest": "Éviter les conflits permanents entre navigateur et Spotify",
+    "mechanism": "config_action",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "pref": "media_browser"
+    }
+  },
+  {
+    "id": "act_036",
+    "category": "audio",
+    "title": "Son du PC (Muet / Actif)",
+    "description": "Bascule le son Windows en muet ou le rétablit instantanément",
+    "source": "Windows CoreAudio API / VK_VOLUME_MUTE",
+    "practical_interest": "Couper le son lors d'un appel impromptu sans chercher la souris",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "master_mute_toggle"
+    }
+  },
+  {
+    "id": "act_037",
+    "category": "audio",
+    "title": "Volume +",
+    "description": "Augmente le volume sonore principal de 5%",
+    "source": "Windows CoreAudio / VK_VOLUME_UP",
+    "practical_interest": "Ajuster le niveau sonore d'un simple geste",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "volume_up"
+    }
+  },
+  {
+    "id": "act_038",
+    "category": "audio",
+    "title": "Volume −",
+    "description": "Diminue le volume sonore principal de 5%",
+    "source": "Windows CoreAudio / VK_VOLUME_DOWN",
+    "practical_interest": "Baisser le son rapidement si une vidéo crie",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "volume_down"
+    }
+  },
+  {
+    "id": "act_039",
+    "category": "audio",
+    "title": "Volume à 20% (Mode Calme)",
+    "description": "Fixe directement le volume principal à 20%",
+    "source": "BarRaider Audio Switcher preset",
+    "practical_interest": "Passer en ambiance feutrée le soir",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "set_volume",
+      "level": 20
+    }
+  },
+  {
+    "id": "act_040",
+    "category": "audio",
+    "title": "Volume à 50% (Mode Standard)",
+    "description": "Fixe le volume à 50%",
+    "source": "Audio profiles preset",
+    "practical_interest": "Retrouver son niveau d'écoute quotidien équilibré",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "set_volume",
+      "level": 50
+    }
+  },
+  {
+    "id": "act_041",
+    "category": "audio",
+    "title": "Volume à 80% (Mode Film / Jeu)",
+    "description": "Fixe le volume à 80%",
+    "source": "Audio profiles preset",
+    "practical_interest": "Monter le son pour s'immerger dans un film",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "set_volume",
+      "level": 80
+    }
+  },
+  {
+    "id": "act_042",
+    "category": "audio",
+    "title": "Bascule Casque / Haut-parleurs",
+    "description": "Alterne le périphérique de sortie audio par défaut de Windows",
+    "source": "AudioDeviceCmdlets / CoreAudio API",
+    "practical_interest": "Passer du casque aux enceintes sans ouvrir les paramètres Windows",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Multiples périphériques de sortie",
+    "preset_data": {
+      "action": "toggle_default_playback"
+    }
+  },
+  {
+    "id": "act_043",
+    "category": "audio",
+    "title": "Mute Micro Système Général",
+    "description": "Coupe le microphone par défaut au niveau Windows",
+    "source": "Windows CoreAudio Endpoint Mute",
+    "practical_interest": "Garantie absolue que le micro est coupé sur toutes les applis",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Microphone connecté",
+    "preset_data": {
+      "action": "master_mic_mute_toggle"
+    }
+  },
+  {
+    "id": "act_044",
+    "category": "audio",
+    "title": "Mute Spotify Uniquement",
+    "description": "Coupe le son de l'application Spotify sans toucher aux autres sons",
+    "source": "Windows Audio Session API (WASAPI) Volume Mixer",
+    "practical_interest": "Couper la musique pendant une vidéo sans fermer Spotify",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Spotify actif",
+    "preset_data": {
+      "action": "app_volume_mute",
+      "app": "Spotify.exe"
+    }
+  },
+  {
+    "id": "act_045",
+    "category": "audio",
+    "title": "Mute Navigateur Chrome/Edge",
+    "description": "Coupe le son du navigateur uniquement",
+    "source": "WASAPI Application Volume",
+    "practical_interest": "Couper une pub sonore ou un onglet bruyant instantanément",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Navigateur actif",
+    "preset_data": {
+      "action": "app_volume_mute",
+      "app": "chrome.exe"
+    }
+  },
+  {
+    "id": "act_046",
+    "category": "audio",
+    "title": "Mute Jeu Actif",
+    "description": "Coupe le son du jeu ou de la fenêtre active au premier plan",
+    "source": "WASAPI Process Volume",
+    "practical_interest": "Répondre à quelqu'un dans la pièce sans quitter le jeu",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Jeu/App au premier plan",
+    "preset_data": {
+      "action": "app_volume_mute_foreground"
+    }
+  },
+  {
+    "id": "act_047",
+    "category": "audio",
+    "title": "Ouvrir le Mélangeur de Volume Windows",
+    "description": "Lance sndvol ou ms-settings:apps-volume",
+    "source": "Windows System Control",
+    "practical_interest": "Ajuster finement les volumes individuels des applications",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "sndvol.exe"
+    }
+  },
+  {
+    "id": "act_048",
+    "category": "audio",
+    "title": "Ouvrir les Paramètres Audio Windows",
+    "description": "Accès direct à ms-settings:sound",
+    "source": "Windows 10/11 URI Settings",
+    "practical_interest": "Configurer un nouveau micro ou casque rapidement",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "uri": "ms-settings:sound"
+    }
+  },
+  {
+    "id": "act_049",
+    "category": "audio",
+    "title": "Soundboard : Klaxon / Bip d'alerte",
+    "description": "Joue un court son d'alerte ou gag dans les haut-parleurs",
+    "source": "Soundboard deck community profiles",
+    "practical_interest": "Ponctuer une blague ou signaler un événement",
+    "mechanism": "sound_play",
+    "status": "ready",
+    "prerequisites": "Haut-parleurs",
+    "preset_data": {
+      "sound": "horn"
+    }
+  },
+  {
+    "id": "act_050",
+    "category": "audio",
+    "title": "Soundboard : Applaudissements",
+    "description": "Joue un effet sonore d'applaudissements",
+    "source": "Meeting & Streamer soundboards",
+    "practical_interest": "Féliciter un collègue ou clore une démo",
+    "mechanism": "sound_play",
+    "status": "ready",
+    "prerequisites": "Haut-parleurs",
+    "preset_data": {
+      "sound": "applause"
+    }
+  },
+  {
+    "id": "act_051",
+    "category": "audio",
+    "title": "Soundboard : Tambour / Ba-dum-tss",
+    "description": "Joue le jingle classique de chute comique",
+    "source": "Classic soundboard profiles",
+    "practical_interest": "Humour convivial en appel",
+    "mechanism": "sound_play",
+    "status": "ready",
+    "prerequisites": "Haut-parleurs",
+    "preset_data": {
+      "sound": "badumtss"
+    }
+  },
+  {
+    "id": "act_052",
+    "category": "audio",
+    "title": "Bascule Entrée Micro 1 / Micro 2",
+    "description": "Change le microphone par défaut (ex: micro casque vs micro USB)",
+    "source": "BarRaider Audio Switcher",
+    "practical_interest": "Choisir son meilleur micro selon la situation",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Plusieurs microphones",
+    "preset_data": {
+      "action": "toggle_default_capture"
+    }
+  },
+  {
+    "id": "act_053",
+    "category": "audio",
+    "title": "Volume Micro +5%",
+    "description": "Augmente la sensibilité du microphone dans Windows",
+    "source": "WASAPI Capture Endpoint Volume",
+    "practical_interest": "Se faire mieux entendre sans crier",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Microphone",
+    "preset_data": {
+      "action": "mic_gain_up"
+    }
+  },
+  {
+    "id": "act_054",
+    "category": "audio",
+    "title": "Volume Micro -5%",
+    "description": "Diminue la sensibilité du microphone",
+    "source": "WASAPI Capture Endpoint Volume",
+    "practical_interest": "Réduire les bruits de fond et la saturation",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Microphone",
+    "preset_data": {
+      "action": "mic_gain_down"
+    }
+  },
+  {
+    "id": "act_055",
+    "category": "audio",
+    "title": "Normalisation Sonore / Nuit",
+    "description": "Active le Loudness Equalization dans les effets audio",
+    "source": "Windows Enhancements sound panel",
+    "practical_interest": "Égaliser les dialogues trop faibles et explosions trop fortes",
+    "mechanism": "app_launch",
+    "status": "backlog",
+    "prerequisites": "Pilote audio compatible",
+    "preset_data": {}
+  },
+  {
+    "id": "act_056",
+    "category": "audio",
+    "title": "Relancer le Service Audio Windows",
+    "description": "Redémarre le service 'Audiosrv' en cas de bug de son",
+    "source": "Sysadmin quick fixes Stream Deck",
+    "practical_interest": "Résoudre un crash audio sans redémarrer le PC",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Droits admin",
+    "preset_data": {
+      "cmd": "powershell -Command Restart-Service Audiosrv -Force"
+    }
+  },
+  {
+    "id": "act_057",
+    "category": "audio",
+    "title": "Mono / Stéréo Toggle",
+    "description": "Bascule la sortie audio en mono dans les paramètres d'accessibilité",
+    "source": "ms-settings:easeofaccess-audio",
+    "practical_interest": "Écouter avec un seul écouteur sans perdre un canal",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "uri": "ms-settings:easeofaccess-audio"
+    }
+  },
+  {
+    "id": "act_058",
+    "category": "audio",
+    "title": "Lancer Voicemeeter",
+    "description": "Ouvre l'interface de mixage virtuel Voicemeeter",
+    "source": "Voicemeeter Stream Deck plugin",
+    "practical_interest": "Gérer ses pistes de streaming et de micro avancées",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Voicemeeter installé",
+    "preset_data": {
+      "exe": "voicemeeter.exe"
+    }
+  },
+  {
+    "id": "act_059",
+    "category": "audio",
+    "title": "Bascule Spatial Audio (Windows Sonic / Dolby)",
+    "description": "Active ou désactive le son spatial pour casque",
+    "source": "Windows Sonic settings",
+    "practical_interest": "Améliorer la spatialisation dans les jeux compétitifs",
+    "mechanism": "audio_control",
+    "status": "backlog",
+    "prerequisites": "Casque compatible",
+    "preset_data": {}
+  },
+  {
+    "id": "act_060",
+    "category": "audio",
+    "title": "Test du Micro (Boucle locale)",
+    "description": "Enregistre 5s de micro et les rejoue pour vérifier la qualité",
+    "source": "Audio diagnostic tool",
+    "practical_interest": "Tester son son avant une réunion ou un live",
+    "mechanism": "audio_tool",
+    "status": "ready",
+    "prerequisites": "Microphone connecté",
+    "preset_data": {
+      "action": "mic_loopback_test"
+    }
+  },
+  {
+    "id": "act_061",
+    "category": "audio",
+    "title": "Atténuation automatique (Ducking)",
+    "description": "Baisse le volume des médias quand quelqu'un parle",
+    "source": "WASAPI communications tab",
+    "practical_interest": "Ne plus être couvert par sa musique",
+    "mechanism": "audio_control",
+    "status": "backlog",
+    "prerequisites": "Windows",
+    "preset_data": {}
+  },
+  {
+    "id": "act_062",
+    "category": "audio",
+    "title": "Mute Discord Uniquement",
+    "description": "Coupe le son de sortie de Discord sans couper le micro",
+    "source": "WASAPI app volume Discord",
+    "practical_interest": "S'isoler temporairement d'un salon vocal bruyant",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Discord ouvert",
+    "preset_data": {
+      "action": "app_volume_mute",
+      "app": "Discord.exe"
+    }
+  },
+  {
+    "id": "act_063",
+    "category": "audio",
+    "title": "Ouvrir Panneau Son Classique (mmsys.cpl)",
+    "description": "Accès direct à la boîte de dialogue Son classique de Windows",
+    "source": "Windows sysadmin trick",
+    "practical_interest": "Gérer les propriétés avancées des périphériques rapidement",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "control.exe mmsys.cpl sounds"
+    }
+  },
+  {
+    "id": "act_064",
+    "category": "audio",
+    "title": "Bruit Blanc / Ambiance de concentration",
+    "description": "Lance un flux audio de pluie ou bruit blanc apaisant",
+    "source": "Productivity study deck profiles",
+    "practical_interest": "Se concentrer en masquant les bruits ambiants",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://mynoise.net"
+    }
+  },
+  {
+    "id": "act_065",
+    "category": "audio",
+    "title": "Bruit de Ventilateur / Deep Sleep",
+    "description": "Lance une boucle sonore relaxante pour la sieste ou repos",
+    "source": "Relaxation sound profiles",
+    "practical_interest": "S'endormir ou faire une pause calme",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.youtube.com/watch?v=yLOM9asvfoc"
+    }
+  },
+  {
+    "id": "act_066",
+    "category": "audio",
+    "title": "Vérification Périphérique Actif",
+    "description": "Affiche une notification avec le nom du périphérique actuel",
+    "source": "Deck status indicator",
+    "practical_interest": "Savoir si le son sort sur le casque ou les haut-parleurs",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "show_current_audio_device"
+    }
+  },
+  {
+    "id": "act_067",
+    "category": "audio",
+    "title": "Éteindre / Rallumer Micro Casque Bluetooth",
+    "description": "Reconnecte le profil micro Bluetooth",
+    "source": "Bluetooth troubleshooting scripts",
+    "practical_interest": "Débloquer le profil audio Bluetooth Handsfree",
+    "mechanism": "system_command",
+    "status": "backlog",
+    "prerequisites": "Casque Bluetooth",
+    "preset_data": {}
+  },
+  {
+    "id": "act_068",
+    "category": "audio",
+    "title": "Ouvrir Realtek Audio Console",
+    "description": "Lance le panneau de contrôle de la carte son",
+    "source": "Audio driver shortcuts",
+    "practical_interest": "Régler l'égaliseur et l'amplification micro",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Realtek installé",
+    "preset_data": {
+      "cmd": "start realtek:"
+    }
+  },
+  {
+    "id": "act_069",
+    "category": "audio",
+    "title": "Écouter ce périphérique (Loopback micro)",
+    "description": "Active la case 'Écouter ce périphérique' dans Windows",
+    "source": "Windows audio capture settings",
+    "practical_interest": "S'entendre en temps réel pour tester le timbre",
+    "mechanism": "audio_control",
+    "status": "backlog",
+    "prerequisites": "Microphone",
+    "preset_data": {}
+  },
+  {
+    "id": "act_070",
+    "category": "audio",
+    "title": "Réinitialiser les volumes des applications",
+    "description": "Remet le volume de toutes les applications à 100%",
+    "source": "Windows CoreAudio Reset",
+    "practical_interest": "Résoudre une application mystérieusement muette",
+    "mechanism": "audio_control",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "reset_all_app_volumes"
+    }
+  },
+  {
+    "id": "act_071",
+    "category": "discord",
+    "title": "Micro Discord (Muet / Actif)",
+    "description": "Bascule la sourdine du micro dans Discord en arrière-plan",
+    "source": "Discord RPC / Global Keybind",
+    "practical_interest": "Couper son micro pendant une toux ou discussion familiale",
+    "mechanism": "discord_mute",
+    "status": "ready",
+    "prerequisites": "Discord en cours d'exécution",
+    "preset_data": {
+      "action": "toggle_mute"
+    }
+  },
+  {
+    "id": "act_072",
+    "category": "discord",
+    "title": "Casque Discord (Sourdine)",
+    "description": "Coupe à la fois le micro et le son du salon Discord",
+    "source": "Discord Global Keybind (Ctrl+Shift+D)",
+    "practical_interest": "S'isoler d'un salon vocal pendant une cinématique de jeu",
+    "mechanism": "discord_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "hotkey": "deafen"
+    }
+  },
+  {
+    "id": "act_073",
+    "category": "discord",
+    "title": "Push-to-Talk Temporaire",
+    "description": "Maintient le micro ouvert tant que la touche reste appuyée",
+    "source": "Discord PTT Stream Deck button",
+    "practical_interest": "Parler ponctuellement dans un salon sans garder le micro ouvert",
+    "mechanism": "discord_ptt",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "action": "ptt_hold"
+    }
+  },
+  {
+    "id": "act_074",
+    "category": "discord",
+    "title": "Basculer vers Salon Vocal Préféré",
+    "description": "Rejoint directement le salon vocal prédéfini sur un serveur",
+    "source": "Discord URI protocol (discord://channels/...)",
+    "practical_interest": "Rejoindre ses amis en un clic en rentrant",
+    "mechanism": "discord_uri",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "uri": "discord://"
+    }
+  },
+  {
+    "id": "act_075",
+    "category": "discord",
+    "title": "Quitter l'Appel / Salon Vocal Discord",
+    "description": "Se déconnecte instantanément du salon vocal ou de l'appel",
+    "source": "Discord Keybind Disconnect",
+    "practical_interest": "Raccrocher immédiatement d'un geste",
+    "mechanism": "discord_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "hotkey": "disconnect"
+    }
+  },
+  {
+    "id": "act_076",
+    "category": "discord",
+    "title": "Bascule Caméra / Vidéo Discord",
+    "description": "Active ou coupe la webcam dans un appel Discord",
+    "source": "Discord Video Toggle (Ctrl+Shift+V)",
+    "practical_interest": "Couper sa caméra rapidement lors d'un imprévu vidéo",
+    "mechanism": "discord_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "hotkey": "toggle_video"
+    }
+  },
+  {
+    "id": "act_077",
+    "category": "discord",
+    "title": "Partage d'Écran Discord",
+    "description": "Ouvre la fenêtre de sélection du partage d'écran",
+    "source": "Discord Screen Share Shortcut",
+    "practical_interest": "Lancer rapidement une démo ou streamer son jeu",
+    "mechanism": "discord_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "hotkey": "screen_share"
+    }
+  },
+  {
+    "id": "act_078",
+    "category": "discord",
+    "title": "Statut : Ne pas déranger (DND)",
+    "description": "Passe le statut Discord en Ne pas déranger pour bloquer les bips",
+    "source": "Discord Status API / Quick Action",
+    "practical_interest": "Bloquer les notifications pendant une partie ou une visio",
+    "mechanism": "discord_status",
+    "status": "backlog",
+    "prerequisites": "Discord token",
+    "preset_data": {
+      "status": "dnd"
+    }
+  },
+  {
+    "id": "act_079",
+    "category": "discord",
+    "title": "Statut : En ligne",
+    "description": "Rétablit le statut En ligne avec notifications normales",
+    "source": "Discord Status API",
+    "practical_interest": "Indiquer sa disponibilité à ses amis",
+    "mechanism": "discord_status",
+    "status": "backlog",
+    "prerequisites": "Discord token",
+    "preset_data": {
+      "status": "online"
+    }
+  },
+  {
+    "id": "act_080",
+    "category": "discord",
+    "title": "Statut : Invisible",
+    "description": "Passe en mode invisible sur Discord",
+    "source": "Discord Status API",
+    "practical_interest": "Jouer tranquillement sans être sollicité",
+    "mechanism": "discord_status",
+    "status": "backlog",
+    "prerequisites": "Discord token",
+    "preset_data": {
+      "status": "invisible"
+    }
+  },
+  {
+    "id": "act_081",
+    "category": "discord",
+    "title": "Lancer / Ramener Discord",
+    "description": "Ouvre Discord ou amène sa fenêtre au premier plan",
+    "source": "Discord executable / AppData",
+    "practical_interest": "Accéder rapidement à ses messages",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Discord installé",
+    "preset_data": {
+      "app": "discord"
+    }
+  },
+  {
+    "id": "act_082",
+    "category": "discord",
+    "title": "Envoyer message 'GG !'",
+    "description": "Tape et envoie instantanément 'GG !' dans le canal texte actif",
+    "source": "Stream Deck Text macro",
+    "practical_interest": "Féliciter ses coéquipiers en fin de partie",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Discord actif",
+    "preset_data": {
+      "text": "GG !\n"
+    }
+  },
+  {
+    "id": "act_083",
+    "category": "discord",
+    "title": "Envoyer message 'AFK 2 min'",
+    "description": "Préviens le salon d'une brève absence",
+    "source": "Gaming quick chats",
+    "practical_interest": "Avertir sans lâcher la manette ou la souris longtemps",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Discord actif",
+    "preset_data": {
+      "text": "AFK 2 min !\n"
+    }
+  },
+  {
+    "id": "act_084",
+    "category": "discord",
+    "title": "Envoyer message 'Re !'",
+    "description": "Indique son retour dans le salon de discussion",
+    "source": "Gaming quick chats",
+    "practical_interest": "Signaler qu'on est de nouveau prêt",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Discord actif",
+    "preset_data": {
+      "text": "Re !\n"
+    }
+  },
+  {
+    "id": "act_085",
+    "category": "discord",
+    "title": "Teams : Mute / Unmute Micro",
+    "description": "Coupe ou active le micro dans Microsoft Teams (Ctrl+Shift+M)",
+    "source": "Microsoft Teams Shortcuts profile",
+    "practical_interest": "Gérer sa prise de parole en télétravail d'un toucher tactile",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Teams actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "m"
+      ]
+    }
+  },
+  {
+    "id": "act_086",
+    "category": "discord",
+    "title": "Teams : Caméra Toggle",
+    "description": "Active ou coupe la caméra Teams (Ctrl+Shift+O)",
+    "source": "Teams meeting controls",
+    "practical_interest": "Couper sa caméra si un proche entre dans la pièce",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Teams actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "o"
+      ]
+    }
+  },
+  {
+    "id": "act_087",
+    "category": "discord",
+    "title": "Teams : Lever la main",
+    "description": "Lève ou baisse la main dans une réunion Teams (Ctrl+Shift+K)",
+    "source": "Teams interaction deck",
+    "practical_interest": "Demander la parole poliment sans chercher le bouton à l'écran",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Teams actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "k"
+      ]
+    }
+  },
+  {
+    "id": "act_088",
+    "category": "discord",
+    "title": "Teams : Quitter la réunion",
+    "description": "Raccroche l'appel Teams en cours (Ctrl+Shift+H)",
+    "source": "Teams quick hangup",
+    "practical_interest": "Quitter la réunion proprement dès la fin",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Teams actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "h"
+      ]
+    }
+  },
+  {
+    "id": "act_089",
+    "category": "discord",
+    "title": "Zoom : Mute / Unmute Micro",
+    "description": "Bascule le micro dans Zoom (Alt+A)",
+    "source": "Zoom hotkey profile",
+    "practical_interest": "Prendre la parole instantanément sans chercher la fenêtre Zoom",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Zoom actif",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "act_090",
+    "category": "discord",
+    "title": "Zoom : Caméra Toggle",
+    "description": "Active ou coupe la caméra Zoom (Alt+V)",
+    "source": "Zoom hotkey profile",
+    "practical_interest": "Gestion rapide de la caméra lors d'un appel pro ou cours",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Zoom actif",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "v"
+      ]
+    }
+  },
+  {
+    "id": "act_091",
+    "category": "discord",
+    "title": "Google Meet : Mute Micro",
+    "description": "Coupe le micro dans Google Meet (Ctrl+D)",
+    "source": "Google Meet browser keybinds",
+    "practical_interest": "Gérer le micro d'un Meet ouvert dans un onglet",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "Google Meet ouvert",
+    "preset_data": {
+      "hotkey": "ctrl_d"
+    }
+  },
+  {
+    "id": "act_092",
+    "category": "discord",
+    "title": "Google Meet : Caméra Toggle",
+    "description": "Coupe la caméra dans Google Meet (Ctrl+E)",
+    "source": "Google Meet keybinds",
+    "practical_interest": "Gérer la vidéo Meet facilement",
+    "mechanism": "browser_hotkey",
+    "status": "ready",
+    "prerequisites": "Google Meet ouvert",
+    "preset_data": {
+      "hotkey": "ctrl_e"
+    }
+  },
+  {
+    "id": "act_093",
+    "category": "discord",
+    "title": "Slack : Mute Micro en Huddle",
+    "description": "Coupe ou rétablit le micro dans un appel d'équipe Slack",
+    "source": "Slack Huddle shortcuts (Ctrl+Shift+Space)",
+    "practical_interest": "Intervenir rapidement dans un échange spontané",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Slack actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "space"
+      ]
+    }
+  },
+  {
+    "id": "act_094",
+    "category": "discord",
+    "title": "Ouvrir WhatsApp Web / Desktop",
+    "description": "Lance l'application ou l'onglet WhatsApp",
+    "source": "Messaging shortcuts",
+    "practical_interest": "Consulter ses messages personnels",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://web.whatsapp.com"
+    }
+  },
+  {
+    "id": "act_095",
+    "category": "discord",
+    "title": "Ouvrir Telegram Web / Desktop",
+    "description": "Lance Telegram",
+    "source": "Messaging shortcuts",
+    "practical_interest": "Accéder à ses canaux d'actualités et discussions",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://web.telegram.org"
+    }
+  },
+  {
+    "id": "act_096",
+    "category": "discord",
+    "title": "Recherche GIF Discord (Ctrl+G)",
+    "description": "Ouvre le sélecteur de GIF Discord dans le chat",
+    "source": "Discord chat shortcuts",
+    "practical_interest": "Trouver et envoyer un mème instantanément",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "g"
+      ]
+    }
+  },
+  {
+    "id": "act_097",
+    "category": "discord",
+    "title": "Recherche Émoji Discord (Ctrl+E)",
+    "description": "Ouvre la palette d'émojis Discord",
+    "source": "Discord chat shortcuts",
+    "practical_interest": "Ajouter une réaction rapidement",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "e"
+      ]
+    }
+  },
+  {
+    "id": "act_098",
+    "category": "discord",
+    "title": "Épingler / Voir Messages Épinglés",
+    "description": "Affiche la liste des messages importants du salon",
+    "source": "Discord UI navigation",
+    "practical_interest": "Retrouver des règles ou infos partagées",
+    "mechanism": "discord_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "hotkey": "pins"
+    }
+  },
+  {
+    "id": "act_099",
+    "category": "discord",
+    "title": "Marquer le serveur comme lu (Shift+Esc)",
+    "description": "Efface les pastilles de notifications non lues",
+    "source": "Discord productivity trick",
+    "practical_interest": "Nettoyer son flux sans parcourir 50 salons",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "keys": [
+        "shift",
+        "esc"
+      ]
+    }
+  },
+  {
+    "id": "act_100",
+    "category": "discord",
+    "title": "Mode Streamer Discord Toggle",
+    "description": "Active le mode Streamer pour masquer les données perso",
+    "source": "Discord Privacy settings",
+    "practical_interest": "Protéger sa vie privée en partage d'écran",
+    "mechanism": "discord_hotkey",
+    "status": "ready",
+    "prerequisites": "Discord",
+    "preset_data": {
+      "hotkey": "streamer_mode"
+    }
+  },
+  {
+    "id": "act_101",
+    "category": "windows",
+    "title": "Afficher le Bureau",
+    "description": "Minimise toutes les fenêtres ou les restaure (Win+D)",
+    "source": "Windows Shell API",
+    "practical_interest": "Accéder instantanément aux fichiers posés sur le bureau",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "d"
+      ]
+    }
+  },
+  {
+    "id": "act_102",
+    "category": "windows",
+    "title": "Snap Fenêtre à Gauche",
+    "description": "Ancre la fenêtre active sur la moitié gauche de l'écran (Win+Left)",
+    "source": "Windows Aero Snap",
+    "practical_interest": "Organiser un double écran ou un écran partagé en une seconde",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "left"
+      ]
+    }
+  },
+  {
+    "id": "act_103",
+    "category": "windows",
+    "title": "Snap Fenêtre à Droite",
+    "description": "Ancre la fenêtre active sur la moitié droite (Win+Right)",
+    "source": "Windows Aero Snap",
+    "practical_interest": "Placer le document de référence à côté de son travail",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "right"
+      ]
+    }
+  },
+  {
+    "id": "act_104",
+    "category": "windows",
+    "title": "Maximiser la Fenêtre",
+    "description": "Agrandit la fenêtre active en plein écran (Win+Up)",
+    "source": "Windows Window Management",
+    "practical_interest": "Étendre son espace de travail sans viser la petite case en haut",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "up"
+      ]
+    }
+  },
+  {
+    "id": "act_105",
+    "category": "windows",
+    "title": "Réduire la Fenêtre",
+    "description": "Minimise la fenêtre en cours d'utilisation (Win+Down)",
+    "source": "Windows Window Management",
+    "practical_interest": "Dégager rapidement la vue",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "down"
+      ]
+    }
+  },
+  {
+    "id": "act_106",
+    "category": "windows",
+    "title": "Déplacer Fenêtre vers Écran Suivant",
+    "description": "Envoie la fenêtre vers le moniteur 2 (Win+Shift+Right)",
+    "source": "Multi-monitor productivity setup",
+    "practical_interest": "Basculer une fenêtre de l'écran principal à l'écran secondaire",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Configuration multi-écrans",
+    "preset_data": {
+      "keys": [
+        "win",
+        "shift",
+        "right"
+      ]
+    }
+  },
+  {
+    "id": "act_107",
+    "category": "windows",
+    "title": "Fermer la Fenêtre Active (Alt+F4)",
+    "description": "Ferme proprement le programme ou l'onglet en cours",
+    "source": "Windows Standard Shortcut",
+    "practical_interest": "Fermer un logiciel sans utiliser la souris",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "f4"
+      ]
+    }
+  },
+  {
+    "id": "act_108",
+    "category": "windows",
+    "title": "Fenêtre Toujours au Premier Plan (Always On Top)",
+    "description": "Verrouille la fenêtre active par-dessus toutes les autres",
+    "source": "PowerToys Awake / Always on Top (Win+Ctrl+T)",
+    "practical_interest": "Garder une calculatrice ou une vidéo visible pendant la saisie",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "PowerToys installé ou script Win32",
+    "preset_data": {
+      "keys": [
+        "win",
+        "ctrl",
+        "t"
+      ]
+    }
+  },
+  {
+    "id": "act_109",
+    "category": "windows",
+    "title": "Bureau Virtuel Suivant",
+    "description": "Bascule vers l'espace de travail virtuel suivant (Win+Ctrl+Right)",
+    "source": "Windows Virtual Desktops",
+    "practical_interest": "Séparer travail personnel, jeux et développement",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "ctrl",
+        "right"
+      ]
+    }
+  },
+  {
+    "id": "act_110",
+    "category": "windows",
+    "title": "Bureau Virtuel Précédent",
+    "description": "Revient au bureau virtuel précédent (Win+Ctrl+Left)",
+    "source": "Windows Virtual Desktops",
+    "practical_interest": "Revenir à son bureau principal d'un geste",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "ctrl",
+        "left"
+      ]
+    }
+  },
+  {
+    "id": "act_111",
+    "category": "windows",
+    "title": "Créer un Nouveau Bureau Virtuel",
+    "description": "Crée un nouvel espace de travail propre (Win+Ctrl+D)",
+    "source": "Windows Virtual Desktops",
+    "practical_interest": "Ouvrir un espace neuf pour un nouveau projet",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "ctrl",
+        "d"
+      ]
+    }
+  },
+  {
+    "id": "act_112",
+    "category": "windows",
+    "title": "Fermer le Bureau Virtuel Actuel",
+    "description": "Supprime l'espace virtuel et rapatrie les fenêtres (Win+Ctrl+F4)",
+    "source": "Windows Virtual Desktops",
+    "practical_interest": "Nettoyer ses bureaux après une session",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "ctrl",
+        "f4"
+      ]
+    }
+  },
+  {
+    "id": "act_113",
+    "category": "windows",
+    "title": "Affichage des Tâches (Task View)",
+    "description": "Ouvre la vue globale de toutes les fenêtres ouvertes (Win+Tab)",
+    "source": "Windows Timeline / Task View",
+    "practical_interest": "Repérer visuellement une fenêtre perdue",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "tab"
+      ]
+    }
+  },
+  {
+    "id": "act_114",
+    "category": "windows",
+    "title": "Bascule Application Suivante (Alt+Tab)",
+    "description": "Envoie un Alt+Tab pour basculer vers la dernière application",
+    "source": "Windows Alt-Tab Switcher",
+    "practical_interest": "Alterner instantanément entre deux fenêtres clés",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "tab"
+      ]
+    }
+  },
+  {
+    "id": "act_115",
+    "category": "windows",
+    "title": "Verrouiller la Session Windows",
+    "description": "Verrouille l'ordinateur immédiatement (Win+L)",
+    "source": "Security Best Practices",
+    "practical_interest": "Protéger sa session en quittant son bureau",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "l"
+      ]
+    }
+  },
+  {
+    "id": "act_116",
+    "category": "windows",
+    "title": "Mode Nuit / Éclairage Nocturne Toggle",
+    "description": "Active ou désactive le filtre anti-lumière bleue de Windows",
+    "source": "Windows Night Light / Action Center",
+    "practical_interest": "Soulager la fatigue oculaire en fin de journée",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "cmd": "powershell -Command Start-Process ms-settings:nightlight"
+    }
+  },
+  {
+    "id": "act_117",
+    "category": "windows",
+    "title": "Bascule Thème Sombre / Clair Windows",
+    "description": "Alterne le thème d'affichage de Windows entre Dark et Light",
+    "source": "Windows Personalization Registry switch",
+    "practical_interest": "Adapter la luminosité de l'interface à l'éclairage de la pièce",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "action": "toggle_windows_theme"
+    }
+  },
+  {
+    "id": "act_118",
+    "category": "windows",
+    "title": "Bascule Mode Affichage Écran (Win+P)",
+    "description": "Ouvre le menu Projection (Dupliquer, Étendre, Écran PC seul)",
+    "source": "Windows Projection Menu",
+    "practical_interest": "Préparer rapidement une présentation sur TV ou vidéo-projecteur",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "p"
+      ]
+    }
+  },
+  {
+    "id": "act_119",
+    "category": "windows",
+    "title": "Ouvrir le Centre de Notifications",
+    "description": "Déploie le volet latéral des notifications Windows (Win+N)",
+    "source": "Windows Action Center",
+    "practical_interest": "Lire ses alertes récentes d'un clic",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "n"
+      ]
+    }
+  },
+  {
+    "id": "act_120",
+    "category": "windows",
+    "title": "Ouvrir les Paramètres Rapides (Win+A)",
+    "description": "Ouvre le panneau Wi-Fi, Bluetooth, Luminosité et Son",
+    "source": "Windows 11 Quick Settings",
+    "practical_interest": "Régler la luminosité ou le Bluetooth rapidement",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "act_121",
+    "category": "windows",
+    "title": "Inverser Couleurs Écran (Loupe Invert)",
+    "description": "Active le contraste élevé ou inversion pour lecture nocturne",
+    "source": "Windows Accessibility (Ctrl+Win+I)",
+    "practical_interest": "Lire des documents PDF avec fond noir",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows Loupe activée",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "win",
+        "i"
+      ]
+    }
+  },
+  {
+    "id": "act_122",
+    "category": "windows",
+    "title": "Zoom Avant Écran (Win + Plus)",
+    "description": "Active la loupe Windows et zoome sur le curseur",
+    "source": "Windows Magnifier",
+    "practical_interest": "Lire un texte minuscule ou inspecter des pixels",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "add"
+      ]
+    }
+  },
+  {
+    "id": "act_123",
+    "category": "windows",
+    "title": "Zoom Arrière Écran (Win + Moins)",
+    "description": "Dézoome la loupe Windows",
+    "source": "Windows Magnifier",
+    "practical_interest": "Revenir à la vue standard",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "subtract"
+      ]
+    }
+  },
+  {
+    "id": "act_124",
+    "category": "windows",
+    "title": "Fermer la Loupe Windows (Win + Echap)",
+    "description": "Désactive complètement la loupe d'accessibilité",
+    "source": "Windows Magnifier exit",
+    "practical_interest": "Quitter le mode loupe instantanément",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "esc"
+      ]
+    }
+  },
+  {
+    "id": "act_125",
+    "category": "windows",
+    "title": "Secouer pour Réduire (Aero Shake)",
+    "description": "Minimise toutes les fenêtres sauf la fenêtre active (Win+Home)",
+    "source": "Windows Aero Shake shortcut",
+    "practical_interest": "Éliminer le désordre visuel d'un coup pour se concentrer",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "home"
+      ]
+    }
+  },
+  {
+    "id": "act_126",
+    "category": "windows",
+    "title": "Aligner en Quart Supérieur Gauche",
+    "description": "Place la fenêtre dans le coin supérieur gauche (Win+Left puis Win+Up)",
+    "source": "Windows Snap Grid",
+    "practical_interest": "Disposer 4 fenêtres en mosaïque parfaite",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "snap_top_left"
+    }
+  },
+  {
+    "id": "act_127",
+    "category": "windows",
+    "title": "Aligner en Quart Supérieur Droit",
+    "description": "Place la fenêtre dans le coin supérieur droit",
+    "source": "Windows Snap Grid",
+    "practical_interest": "Organisation multitâche sur grand écran",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "snap_top_right"
+    }
+  },
+  {
+    "id": "act_128",
+    "category": "windows",
+    "title": "Aligner en Quart Inférieur Gauche",
+    "description": "Place la fenêtre dans le coin inférieur gauche",
+    "source": "Windows Snap Grid",
+    "practical_interest": "Surveillance d'un terminal ou d'un chat",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "snap_bottom_left"
+    }
+  },
+  {
+    "id": "act_129",
+    "category": "windows",
+    "title": "Aligner en Quart Inférieur Droit",
+    "description": "Place la fenêtre dans le coin inférieur droit",
+    "source": "Windows Snap Grid",
+    "practical_interest": "Afficher une jauge ou un moniteur dans un coin",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "snap_bottom_right"
+    }
+  },
+  {
+    "id": "act_130",
+    "category": "windows",
+    "title": "Éteindre les Écrans (Veille Écrans)",
+    "description": "Met les moniteurs en veille immédiate sans éteindre le PC",
+    "source": "SendMessage(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER, 2)",
+    "practical_interest": "Économiser l'énergie et la dalle OLED en s'absentant",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "turn_off_monitors"
+    }
+  },
+  {
+    "id": "act_131",
+    "category": "windows",
+    "title": "Mode Jeu Windows Toggle",
+    "description": "Ouvre la page des paramètres du Mode Jeu",
+    "source": "ms-settings:gaming-gamemode",
+    "practical_interest": "Vérifier que les performances maximales sont allouées au jeu",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "uri": "ms-settings:gaming-gamemode"
+    }
+  },
+  {
+    "id": "act_132",
+    "category": "windows",
+    "title": "Ouvrir le Panneau Emojis / Symboles",
+    "description": "Déploie la boîte de dialogue d'émojis et symboles (Win+.)",
+    "source": "Windows Emoji Picker",
+    "practical_interest": "Insérer un smiley ou caractère spécial sans chercher le code ASCII",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "period"
+      ]
+    }
+  },
+  {
+    "id": "act_133",
+    "category": "windows",
+    "title": "Historique du Presse-Papier (Win+V)",
+    "description": "Affiche la liste des derniers textes et images copiés",
+    "source": "Windows Cloud Clipboard",
+    "practical_interest": "Récupérer un lien ou texte copié il y a 10 minutes",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11 avec historique activé",
+    "preset_data": {
+      "keys": [
+        "win",
+        "v"
+      ]
+    }
+  },
+  {
+    "id": "act_134",
+    "category": "windows",
+    "title": "Vider le Presse-Papier",
+    "description": "Efface l'historique et le contenu actuel du presse-papier",
+    "source": "PowerShell Clear-Clipboard",
+    "practical_interest": "Effacer des mots de passe ou données sensibles copiés",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "powershell -Command Clear-Clipboard"
+    }
+  },
+  {
+    "id": "act_135",
+    "category": "windows",
+    "title": "Centrer la Fenêtre Active",
+    "description": "Recentrer la fenêtre au milieu de l'écran principal",
+    "source": "Windows Win32 MoveWindow script",
+    "practical_interest": "Replacer une fenêtre désaxée ou cachée",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "center_active_window"
+    }
+  },
+  {
+    "id": "act_136",
+    "category": "screenshots",
+    "title": "Capture de Zone (Outil Capture Windows)",
+    "description": "Lance la sélection rectangulaire vers le presse-papier (Win+Shift+S)",
+    "source": "Windows Snipping Tool",
+    "practical_interest": "Partager rapidement un extrait d'écran dans un chat ou doc",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "keys": [
+        "win",
+        "shift",
+        "s"
+      ]
+    }
+  },
+  {
+    "id": "act_137",
+    "category": "screenshots",
+    "title": "Capture Écran Complet Directe",
+    "description": "Enregistre tout l'écran dans le dossier Images\\Captures d'écran (Win+PrtScn)",
+    "source": "Windows Native Screenshot",
+    "practical_interest": "Archiver une preuve ou un résultat sans passer par Paint",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "win",
+        "snapshot"
+      ]
+    }
+  },
+  {
+    "id": "act_138",
+    "category": "screenshots",
+    "title": "Capture Fenêtre Active vers Presse-Papier",
+    "description": "Copie uniquement la fenêtre courante sans les bords (Alt+PrtScn)",
+    "source": "Windows Standard Shortcut",
+    "practical_interest": "Partager une boîte de dialogue propre sans montrer son bureau",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "snapshot"
+      ]
+    }
+  },
+  {
+    "id": "act_139",
+    "category": "screenshots",
+    "title": "Pipette / Sélecteur de Couleur (PowerToys Color Picker)",
+    "description": "Active la pipette pour prélever le code HEX sous le curseur (Win+Shift+C)",
+    "source": "Microsoft PowerToys Color Picker",
+    "practical_interest": "Copier le code couleur exact d'un site ou design",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "PowerToys installé",
+    "preset_data": {
+      "keys": [
+        "win",
+        "shift",
+        "c"
+      ]
+    }
+  },
+  {
+    "id": "act_140",
+    "category": "screenshots",
+    "title": "OCR Texte depuis l'Écran (Text Extractor)",
+    "description": "Permet de surligner une image pour en extraire le texte (Win+Shift+T)",
+    "source": "PowerToys Text Extractor",
+    "practical_interest": "Copier du texte impossible à sélectionner (vidéo, image, PDF scanné)",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "PowerToys installé",
+    "preset_data": {
+      "keys": [
+        "win",
+        "shift",
+        "t"
+      ]
+    }
+  },
+  {
+    "id": "act_141",
+    "category": "screenshots",
+    "title": "Enregistrer un GIF / Clip Écran",
+    "description": "Ouvre l'outil de capture en mode enregistrement vidéo",
+    "source": "Snipping Tool Video mode (Win+Shift+R)",
+    "practical_interest": "Créer un court tutoriel ou montrer un bug animé",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 11 Snipping Tool",
+    "preset_data": {
+      "keys": [
+        "win",
+        "shift",
+        "r"
+      ]
+    }
+  },
+  {
+    "id": "act_142",
+    "category": "screenshots",
+    "title": "Ouvrir Paint",
+    "description": "Lance Paint pour retoucher rapidement une image",
+    "source": "Windows System App",
+    "practical_interest": "Rogner, annoter ou dessiner une flèche sur une image",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "exe": "mspaint.exe"
+    }
+  },
+  {
+    "id": "act_143",
+    "category": "screenshots",
+    "title": "Ouvrir Paint 3D",
+    "description": "Lance Paint 3D",
+    "source": "Windows App",
+    "practical_interest": "Créer des modèles ou détourer facilement",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Paint 3D installé",
+    "preset_data": {
+      "cmd": "start ms-paint:"
+    }
+  },
+  {
+    "id": "act_144",
+    "category": "screenshots",
+    "title": "Règle d'Écran (PowerToys Screen Ruler)",
+    "description": "Affiche une règle pour mesurer la taille en pixels d'un élément (Win+Shift+M)",
+    "source": "PowerToys Screen Ruler",
+    "practical_interest": "Vérifier l'alignement et les dimensions en développement web",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "PowerToys installé",
+    "preset_data": {
+      "keys": [
+        "win",
+        "shift",
+        "m"
+      ]
+    }
+  },
+  {
+    "id": "act_145",
+    "category": "screenshots",
+    "title": "Ouvrir le Dossier Captures d'Écran",
+    "description": "Ouvre directement C:\\Users\\...\\Pictures\\Screenshots",
+    "source": "Windows Shell Folder",
+    "practical_interest": "Retrouver immédiatement ses captures enregistrées",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "path": "C:\\Users\\jvfdvf\\Pictures\\Screenshots"
+    }
+  },
+  {
+    "id": "act_146",
+    "category": "screenshots",
+    "title": "Lancer ShareX",
+    "description": "Ouvre le logiciel de capture avancée ShareX",
+    "source": "ShareX Stream Deck integration",
+    "practical_interest": "Accéder aux flux de capture et d'upload personnalisés",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "ShareX installé",
+    "preset_data": {
+      "exe": "ShareX.exe"
+    }
+  },
+  {
+    "id": "act_147",
+    "category": "screenshots",
+    "title": "Lancer Photoshop",
+    "description": "Ouvre Adobe Photoshop",
+    "source": "Creative profile",
+    "practical_interest": "Démarrer son projet de retouche graphique",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Photoshop installé",
+    "preset_data": {
+      "exe": "Photoshop.exe"
+    }
+  },
+  {
+    "id": "act_148",
+    "category": "screenshots",
+    "title": "Lancer GIMP",
+    "description": "Ouvre le logiciel libre de retouche GIMP",
+    "source": "Open-source creative deck",
+    "practical_interest": "Retouche photo libre",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "GIMP installé",
+    "preset_data": {
+      "exe": "gimp-2.10.exe"
+    }
+  },
+  {
+    "id": "act_149",
+    "category": "screenshots",
+    "title": "Lancer Blender",
+    "description": "Ouvre Blender 3D",
+    "source": "3D artist stream deck",
+    "practical_interest": "Création et rendu 3D",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Blender installé",
+    "preset_data": {
+      "exe": "blender.exe"
+    }
+  },
+  {
+    "id": "act_150",
+    "category": "screenshots",
+    "title": "Lancer DaVinci Resolve",
+    "description": "Ouvre le logiciel de montage DaVinci Resolve",
+    "source": "Video editing deck",
+    "practical_interest": "Montage vidéo professionnel",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "DaVinci Resolve installé",
+    "preset_data": {
+      "exe": "Resolve.exe"
+    }
+  },
+  {
+    "id": "act_151",
+    "category": "screenshots",
+    "title": "Lancer OBS Studio",
+    "description": "Ouvre le logiciel de streaming et capture OBS",
+    "source": "OBS Studio deck",
+    "practical_interest": "Préparer un enregistrement local ou un stream",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "OBS installé",
+    "preset_data": {
+      "exe": "obs64.exe"
+    }
+  },
+  {
+    "id": "act_152",
+    "category": "screenshots",
+    "title": "Enregistrer les 30 Dernières Secondes (Xbox Game Bar)",
+    "description": "Sauvegarde un replay instantané du jeu (Win+Alt+G)",
+    "source": "Xbox Game Bar Replay",
+    "practical_interest": "Capturer une action mémorable ou un exploit de jeu",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Xbox Game Bar actif",
+    "preset_data": {
+      "keys": [
+        "win",
+        "alt",
+        "g"
+      ]
+    }
+  },
+  {
+    "id": "act_153",
+    "category": "screenshots",
+    "title": "Démarrer / Arrêter Enregistrement Jeu (Win+Alt+R)",
+    "description": "Lance l'enregistrement continu de la fenêtre de jeu",
+    "source": "Xbox Game Bar Record",
+    "practical_interest": "Enregistrer une session de jeu complète",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Xbox Game Bar",
+    "preset_data": {
+      "keys": [
+        "win",
+        "alt",
+        "r"
+      ]
+    }
+  },
+  {
+    "id": "act_154",
+    "category": "screenshots",
+    "title": "Ouvrir Galerie Photos Windows",
+    "description": "Lance l'application Photos de Windows",
+    "source": "Windows Photos App",
+    "practical_interest": "Parcourir ses albums récents",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "start ms-photos:"
+    }
+  },
+  {
+    "id": "act_155",
+    "category": "screenshots",
+    "title": "Flouter les Données Confidentielles (Annoter)",
+    "description": "Ouvre la dernière capture dans l'Outil Capture pour caviarder",
+    "source": "Snipping Tool redact tool",
+    "practical_interest": "Masquer une adresse email ou numéro avant envoi",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows 11",
+    "preset_data": {
+      "cmd": "start ms-screenclip:"
+    }
+  },
+  {
+    "id": "act_156",
+    "category": "screenshots",
+    "title": "Nettoyer Captures d'Écran Temporaires",
+    "description": "Supprime les captures automatiques datant de plus de 7 jours",
+    "source": "PowerShell cleanup script",
+    "practical_interest": "Libérer de l'espace disque sans tri manuel",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "clean_temp_screenshots"
+    }
+  },
+  {
+    "id": "act_157",
+    "category": "screenshots",
+    "title": "Copier Dimensions Écran Actuel",
+    "description": "Copie la résolution d'écran actuelle dans le presse-papier",
+    "source": "Screen info utility",
+    "practical_interest": "Utile pour le design responsive et jeux vidéo",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "copy_resolution"
+    }
+  },
+  {
+    "id": "act_158",
+    "category": "screenshots",
+    "title": "Afficher Pointeur Souris (Localiser Souris)",
+    "description": "Secoue la souris ou fait clignoter un cercle jaune (Ctrl tapé 2 fois)",
+    "source": "PowerToys Mouse Utilities",
+    "practical_interest": "Retrouver sa souris sur un setup à 3 écrans 4K",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "PowerToys Mouse Highlighter",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "ctrl"
+      ]
+    }
+  },
+  {
+    "id": "act_159",
+    "category": "screenshots",
+    "title": "Dessin Rapide à l'Écran (Epic Pen / Screen Draw)",
+    "description": "Ouvre l'outil de surlignage par-dessus les fenêtres",
+    "source": "Presentation tool deck",
+    "practical_interest": "Entourer un élément lors d'une présentation ou réunion",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Outil d'annotation",
+    "preset_data": {
+      "cmd": "epicpen.exe"
+    }
+  },
+  {
+    "id": "act_160",
+    "category": "screenshots",
+    "title": "Inverser Sens Webcam (Mirroir)",
+    "description": "Bascule l'effet miroir de la caméra de prévisualisation",
+    "source": "Camera control deck",
+    "practical_interest": "Corriger la lisibilité d'un texte présenté face caméra",
+    "mechanism": "system_command",
+    "status": "backlog",
+    "prerequisites": "Caméra active",
+    "preset_data": {}
+  },
+  {
+    "id": "act_161",
+    "category": "apps",
+    "title": "Lancer Navigateur Google Chrome",
+    "description": "Lance ou ramène Google Chrome au premier plan",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Navigateur Google Chrome d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "chrome.exe"
+    }
+  },
+  {
+    "id": "act_162",
+    "category": "apps",
+    "title": "Lancer Navigateur Microsoft Edge",
+    "description": "Lance Microsoft Edge",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Navigateur Microsoft Edge d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "msedge.exe"
+    }
+  },
+  {
+    "id": "act_163",
+    "category": "apps",
+    "title": "Lancer Navigateur Mozilla Firefox",
+    "description": "Lance Mozilla Firefox",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Navigateur Mozilla Firefox d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "firefox.exe"
+    }
+  },
+  {
+    "id": "act_164",
+    "category": "apps",
+    "title": "Lancer Navigateur Brave",
+    "description": "Lance Brave Browser",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Navigateur Brave d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "brave.exe"
+    }
+  },
+  {
+    "id": "act_165",
+    "category": "apps",
+    "title": "Lancer Gestionnaire des Tâches",
+    "description": "Ouvre le Gestionnaire des tâches (Ctrl+Shift+Esc)",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Gestionnaire des Tâches d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "taskmgr.exe"
+    }
+  },
+  {
+    "id": "act_166",
+    "category": "apps",
+    "title": "Lancer Terminal Windows (PowerShell)",
+    "description": "Ouvre le Terminal Windows moderne",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Terminal Windows (PowerShell) d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "wt.exe"
+    }
+  },
+  {
+    "id": "act_167",
+    "category": "apps",
+    "title": "Lancer Invite de Commandes (CMD)",
+    "description": "Ouvre l'invite de commandes classique",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Invite de Commandes (CMD) d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "cmd.exe"
+    }
+  },
+  {
+    "id": "act_168",
+    "category": "apps",
+    "title": "Lancer Calculatrice Windows",
+    "description": "Lance la calculatrice de bureau",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Calculatrice Windows d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "calc.exe"
+    }
+  },
+  {
+    "id": "act_169",
+    "category": "apps",
+    "title": "Lancer Bloc-Notes (Notepad)",
+    "description": "Ouvre un nouveau document texte vierge",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Bloc-Notes (Notepad) d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "notepad.exe"
+    }
+  },
+  {
+    "id": "act_170",
+    "category": "apps",
+    "title": "Lancer Visual Studio Code",
+    "description": "Ouvre l'éditeur de code VS Code",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Visual Studio Code d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "code"
+    }
+  },
+  {
+    "id": "act_171",
+    "category": "apps",
+    "title": "Lancer Steam",
+    "description": "Lance le client de jeux Steam",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Steam d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "steam.exe"
+    }
+  },
+  {
+    "id": "act_172",
+    "category": "apps",
+    "title": "Lancer Epic Games Launcher",
+    "description": "Ouvre le lanceur Epic Games",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Epic Games Launcher d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "EpicGamesLauncher.exe"
+    }
+  },
+  {
+    "id": "act_173",
+    "category": "apps",
+    "title": "Lancer Explorateur de Fichiers",
+    "description": "Ouvre une nouvelle fenêtre de l'Explorateur (Win+E)",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Explorateur de Fichiers d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "explorer.exe"
+    }
+  },
+  {
+    "id": "act_174",
+    "category": "apps",
+    "title": "Lancer Paramètres Windows",
+    "description": "Ouvre les Paramètres du système (Win+I)",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Paramètres Windows d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "ms-settings:"
+    }
+  },
+  {
+    "id": "act_175",
+    "category": "apps",
+    "title": "Lancer Panneau de Configuration",
+    "description": "Accède à l'ancien Panneau de configuration",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Panneau de Configuration d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "control.exe"
+    }
+  },
+  {
+    "id": "act_176",
+    "category": "apps",
+    "title": "Lancer Notion Desktop",
+    "description": "Ouvre l'espace de travail Notion",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Notion Desktop d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Notion.exe"
+    }
+  },
+  {
+    "id": "act_177",
+    "category": "apps",
+    "title": "Lancer Obsidian",
+    "description": "Ouvre le carnet de notes Obsidian",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Obsidian d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Obsidian.exe"
+    }
+  },
+  {
+    "id": "act_178",
+    "category": "apps",
+    "title": "Lancer Microsoft Word",
+    "description": "Ouvre un document Microsoft Word",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Microsoft Word d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "winword.exe"
+    }
+  },
+  {
+    "id": "act_179",
+    "category": "apps",
+    "title": "Lancer Microsoft Excel",
+    "description": "Ouvre une feuille de calcul Microsoft Excel",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Microsoft Excel d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "excel.exe"
+    }
+  },
+  {
+    "id": "act_180",
+    "category": "apps",
+    "title": "Lancer Microsoft PowerPoint",
+    "description": "Ouvre une présentation PowerPoint",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Microsoft PowerPoint d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "powerpnt.exe"
+    }
+  },
+  {
+    "id": "act_181",
+    "category": "apps",
+    "title": "OneNote",
+    "description": "Ouvre le bloc-notes OneNote",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer OneNote d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "onenote.exe"
+    }
+  },
+  {
+    "id": "act_182",
+    "category": "apps",
+    "title": "Lancer Adobe Acrobat Reader",
+    "description": "Ouvre le lecteur de PDF Acrobat",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Adobe Acrobat Reader d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "AcroRd32.exe"
+    }
+  },
+  {
+    "id": "act_183",
+    "category": "apps",
+    "title": "Lancer 7-Zip File Manager",
+    "description": "Ouvre le gestionnaire d'archives 7-Zip",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer 7-Zip File Manager d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "7zFM.exe"
+    }
+  },
+  {
+    "id": "act_184",
+    "category": "apps",
+    "title": "Lancer Everything (Recherche Fichiers)",
+    "description": "Ouvre le moteur de recherche ultra-rapide Everything",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Everything (Recherche Fichiers) d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Everything.exe"
+    }
+  },
+  {
+    "id": "act_185",
+    "category": "apps",
+    "title": "Lancer TreeSize Free",
+    "description": "Lance l'analyseur d'espace disque TreeSize",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer TreeSize Free d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "TreeSizeFree.exe"
+    }
+  },
+  {
+    "id": "act_186",
+    "category": "apps",
+    "title": "Lancer GeForce Experience / NVIDIA App",
+    "description": "Ouvre le panneau de contrôle de la carte graphique NVIDIA",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer GeForce Experience / NVIDIA App d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "NVIDIA GeForce Experience.exe"
+    }
+  },
+  {
+    "id": "act_187",
+    "category": "apps",
+    "title": "Lancer HWiNFO / Monitoring Matériel",
+    "description": "Lance la sonde de capteurs de températures et voltages",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer HWiNFO / Monitoring Matériel d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "HWiNFO64.exe"
+    }
+  },
+  {
+    "id": "act_188",
+    "category": "apps",
+    "title": "Lancer CrystalDiskInfo",
+    "description": "Vérifie la santé des disques durs et SSD",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer CrystalDiskInfo d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "DiskInfo64.exe"
+    }
+  },
+  {
+    "id": "act_189",
+    "category": "apps",
+    "title": "Lancer Docker Desktop",
+    "description": "Lance l'environnement de conteneurs Docker",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Docker Desktop d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Docker Desktop.exe"
+    }
+  },
+  {
+    "id": "act_190",
+    "category": "apps",
+    "title": "Lancer Postman",
+    "description": "Ouvre l'outil de test d'APIs Postman",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Postman d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Postman.exe"
+    }
+  },
+  {
+    "id": "act_191",
+    "category": "apps",
+    "title": "Lancer GitKraken / GUI Git",
+    "description": "Ouvre le client graphique Git",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer GitKraken / GUI Git d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "gitkraken.exe"
+    }
+  },
+  {
+    "id": "act_192",
+    "category": "apps",
+    "title": "Lancer DBeaver / Gestionnaire BDD",
+    "description": "Ouvre le client universel de bases de données",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer DBeaver / Gestionnaire BDD d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "dbeaver.exe"
+    }
+  },
+  {
+    "id": "act_193",
+    "category": "apps",
+    "title": "Lancer Bitwarden / Gestionnaire Mots de Passe",
+    "description": "Ouvre le coffre-fort Bitwarden",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Bitwarden / Gestionnaire Mots de Passe d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Bitwarden.exe"
+    }
+  },
+  {
+    "id": "act_194",
+    "category": "apps",
+    "title": "Lancer Transmission / Client Torrent",
+    "description": "Ouvre le client de téléchargement",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Transmission / Client Torrent d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "transmission-qt.exe"
+    }
+  },
+  {
+    "id": "act_195",
+    "category": "apps",
+    "title": "Lancer Calibre (Livres Numériques)",
+    "description": "Ouvre la bibliothèque d'ebooks Calibre",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Calibre (Livres Numériques) d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "calibre.exe"
+    }
+  },
+  {
+    "id": "act_196",
+    "category": "apps",
+    "title": "Lancer Slack Desktop",
+    "description": "Lance la messagerie professionnelle Slack",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Slack Desktop d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "slack.exe"
+    }
+  },
+  {
+    "id": "act_197",
+    "category": "apps",
+    "title": "Lancer Zoom Workplace",
+    "description": "Lance le client de visioconférence Zoom",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Zoom Workplace d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Zoom.exe"
+    }
+  },
+  {
+    "id": "act_198",
+    "category": "apps",
+    "title": "Lancer Signal Desktop",
+    "description": "Ouvre la messagerie chiffrée Signal",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Signal Desktop d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Signal.exe"
+    }
+  },
+  {
+    "id": "act_199",
+    "category": "apps",
+    "title": "Lancer Caprine / Messenger",
+    "description": "Ouvre le client de discussion Messenger",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Caprine / Messenger d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "Caprine.exe"
+    }
+  },
+  {
+    "id": "act_200",
+    "category": "apps",
+    "title": "Lancer Thunderbird / Client Email",
+    "description": "Ouvre le client de messagerie Thunderbird",
+    "source": "User application launchers catalog",
+    "practical_interest": "Lancer Thunderbird / Client Email d'un appui direct sans chercher dans le menu Démarrer",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Application installée",
+    "preset_data": {
+      "target": "thunderbird.exe"
+    }
+  },
+  {
+    "id": "act_201",
+    "category": "folders",
+    "title": "Dossier Téléchargements",
+    "description": "Ouvre le dossier Téléchargements dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Retrouver immédiatement le dernier fichier téléchargé",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Downloads"
+    }
+  },
+  {
+    "id": "act_202",
+    "category": "folders",
+    "title": "Dossier Documents",
+    "description": "Ouvre le dossier Documents dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder à ses documents de travail",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Documents"
+    }
+  },
+  {
+    "id": "act_203",
+    "category": "folders",
+    "title": "Dossier Bureau (Desktop)",
+    "description": "Ouvre le dossier Bureau (Desktop) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Consulter les fichiers déposés sur le bureau",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Desktop"
+    }
+  },
+  {
+    "id": "act_204",
+    "category": "folders",
+    "title": "Dossier Images (Pictures)",
+    "description": "Ouvre le dossier Images (Pictures) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder à ses photos et illustrations",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Pictures"
+    }
+  },
+  {
+    "id": "act_205",
+    "category": "folders",
+    "title": "Dossier Musique",
+    "description": "Ouvre le dossier Musique dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Ouvrir sa bibliothèque musicale locale",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Music"
+    }
+  },
+  {
+    "id": "act_206",
+    "category": "folders",
+    "title": "Dossier Vidéos",
+    "description": "Ouvre le dossier Vidéos dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux captures vidéo et films",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Videos"
+    }
+  },
+  {
+    "id": "act_207",
+    "category": "folders",
+    "title": "Dossier Personnel (Home)",
+    "description": "Ouvre le dossier Dossier Personnel (Home) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder à la racine de son profil utilisateur",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%"
+    }
+  },
+  {
+    "id": "act_208",
+    "category": "folders",
+    "title": "Dossier Disque Local C:\\",
+    "description": "Ouvre le dossier Disque Local C:\\ dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Explorer la racine du système",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "C:\\\\"
+    }
+  },
+  {
+    "id": "act_209",
+    "category": "folders",
+    "title": "Dossier Disque Données D:\\",
+    "description": "Ouvre le dossier Disque Données D:\\ dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Explorer le second disque de stockage",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "D:\\\\"
+    }
+  },
+  {
+    "id": "act_210",
+    "category": "folders",
+    "title": "Dossier Corbeille",
+    "description": "Ouvre le dossier Corbeille dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Vérifier ou restaurer un fichier supprimé",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "shell:RecycleBinFolder"
+    }
+  },
+  {
+    "id": "act_211",
+    "category": "folders",
+    "title": "Dossier Démarrage (Startup)",
+    "description": "Ouvre le dossier Dossier Démarrage (Startup) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Gérer les programmes qui démarrent avec Windows",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+    }
+  },
+  {
+    "id": "act_212",
+    "category": "folders",
+    "title": "Dossier Fichiers Temporaires (Temp)",
+    "description": "Ouvre le dossier Dossier Fichiers Temporaires (Temp) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Inspecter ou purger les fichiers temporaires",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%TEMP%"
+    }
+  },
+  {
+    "id": "act_213",
+    "category": "folders",
+    "title": "Dossier AppData Roaming",
+    "description": "Ouvre le dossier AppData Roaming dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux configurations d'applications",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%APPDATA%"
+    }
+  },
+  {
+    "id": "act_214",
+    "category": "folders",
+    "title": "Dossier AppData Local",
+    "description": "Ouvre le dossier AppData Local dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux données locales des logiciels",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%LOCALAPPDATA%"
+    }
+  },
+  {
+    "id": "act_215",
+    "category": "folders",
+    "title": "Dossier Projets / Code",
+    "description": "Ouvre le dossier Dossier Projets / Code dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder directement au dossier du projet actuel",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "D:\\StreamDeckPerso"
+    }
+  },
+  {
+    "id": "act_216",
+    "category": "folders",
+    "title": "Dossier GitHub / Repos",
+    "description": "Ouvre le dossier Dossier GitHub / Repos dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Ouvrir son répertoire de projets de programmation",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\source\\repos"
+    }
+  },
+  {
+    "id": "act_217",
+    "category": "folders",
+    "title": "Dossier Captures d'Écran",
+    "description": "Ouvre le dossier Dossier Captures d'Écran dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux captures récentes",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Pictures\\Screenshots"
+    }
+  },
+  {
+    "id": "act_218",
+    "category": "folders",
+    "title": "Dossier Captures OBS / Vidéos",
+    "description": "Ouvre le dossier Dossier Captures OBS / Vidéos dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Retrouver ses enregistrements de jeu ou cours",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Videos\\Captures"
+    }
+  },
+  {
+    "id": "act_219",
+    "category": "folders",
+    "title": "Dossier Réseau Local (Voisinage Réseau)",
+    "description": "Ouvre le dossier Réseau Local (Voisinage Réseau) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux partages NAS et autres PC de la maison",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "shell:NetworkPlacesFolder"
+    }
+  },
+  {
+    "id": "act_220",
+    "category": "folders",
+    "title": "Dossier Imprimantes",
+    "description": "Ouvre le dossier Dossier Imprimantes dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Gérer la file d'attente des impressions",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "shell:PrintersFolder"
+    }
+  },
+  {
+    "id": "act_221",
+    "category": "folders",
+    "title": "Dossier Polices Windows (Fonts)",
+    "description": "Ouvre le dossier Dossier Polices Windows (Fonts) dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Installer ou vérifier une police typographique",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "C:\\Windows\\Fonts"
+    }
+  },
+  {
+    "id": "act_222",
+    "category": "folders",
+    "title": "Dossier Outils d'Administration",
+    "description": "Ouvre le dossier Dossier Outils d'Administration dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux consoles MMC et services",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "shell:Administrative Tools"
+    }
+  },
+  {
+    "id": "act_223",
+    "category": "folders",
+    "title": "Dossier Google Drive / Cloud",
+    "description": "Ouvre le dossier Dossier Google Drive / Cloud dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux documents synchronisés dans le Cloud",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Google Drive"
+    }
+  },
+  {
+    "id": "act_224",
+    "category": "folders",
+    "title": "Dossier OneDrive",
+    "description": "Ouvre le dossier Dossier OneDrive dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux fichiers stockés sur OneDrive",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\OneDrive"
+    }
+  },
+  {
+    "id": "act_225",
+    "category": "folders",
+    "title": "Dossier Dropbox",
+    "description": "Ouvre le dossier Dossier Dropbox dans l'Explorateur de fichiers",
+    "source": "File management shortcuts",
+    "practical_interest": "Accéder aux partages Dropbox",
+    "mechanism": "folder_launch",
+    "status": "ready",
+    "prerequisites": "Dossier existant",
+    "preset_data": {
+      "path": "%USERPROFILE%\\Dropbox"
+    }
+  },
+  {
+    "id": "act_226",
+    "category": "navigation",
+    "title": "Ouvrir Recherche Google",
+    "description": "Ouvre le site Recherche Google dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Lancer une recherche d'information rapide",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.google.com"
+    }
+  },
+  {
+    "id": "act_227",
+    "category": "navigation",
+    "title": "Ouvrir ChatGPT",
+    "description": "Ouvre le site ChatGPT dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Poser une question ou demander de l'aide à l'IA",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://chatgpt.com"
+    }
+  },
+  {
+    "id": "act_228",
+    "category": "navigation",
+    "title": "Ouvrir Claude AI",
+    "description": "Ouvre le site Claude AI dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Accéder à l'interface d'assistance Claude",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://claude.ai"
+    }
+  },
+  {
+    "id": "act_229",
+    "category": "navigation",
+    "title": "Ouvrir GitHub",
+    "description": "Ouvre le site GitHub dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Consulter ses dépôts, issues et pull requests",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://github.com"
+    }
+  },
+  {
+    "id": "act_230",
+    "category": "navigation",
+    "title": "Ouvrir Gmail",
+    "description": "Ouvre le site Gmail dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Vérifier ses nouveaux courriers électroniques",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://mail.google.com"
+    }
+  },
+  {
+    "id": "act_231",
+    "category": "navigation",
+    "title": "Ouvrir Google Calendar (Agenda)",
+    "description": "Ouvre le site Google Calendar (Agenda) dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Consulter ses rendez-vous du jour",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://calendar.google.com"
+    }
+  },
+  {
+    "id": "act_232",
+    "category": "navigation",
+    "title": "Ouvrir Google Maps",
+    "description": "Ouvre le site Google Maps dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Calculer un itinéraire ou vérifier le trafic",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://maps.google.com"
+    }
+  },
+  {
+    "id": "act_233",
+    "category": "navigation",
+    "title": "Ouvrir Google Traduction",
+    "description": "Ouvre le site Google Traduction dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Traduire un texte ou document en quelques secondes",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://translate.google.com"
+    }
+  },
+  {
+    "id": "act_234",
+    "category": "navigation",
+    "title": "Ouvrir DeepL Traducteur",
+    "description": "Ouvre le site DeepL Traducteur dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Traductions professionnelles de haute qualité",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.deepl.com"
+    }
+  },
+  {
+    "id": "act_235",
+    "category": "navigation",
+    "title": "Ouvrir Wikipedia France",
+    "description": "Ouvre le site Wikipedia France dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Vérifier une référence encyclopédique",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://fr.wikipedia.org"
+    }
+  },
+  {
+    "id": "act_236",
+    "category": "navigation",
+    "title": "Ouvrir Reddit Accueil",
+    "description": "Ouvre le site Reddit Accueil dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Consulter les discussions de ses communautés favorites",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.reddit.com"
+    }
+  },
+  {
+    "id": "act_237",
+    "category": "navigation",
+    "title": "Ouvrir Twitter / X",
+    "description": "Ouvre le site Twitter / X dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Suivre l'actualité en temps réel",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://x.com"
+    }
+  },
+  {
+    "id": "act_238",
+    "category": "navigation",
+    "title": "Ouvrir LinkedIn",
+    "description": "Ouvre le site LinkedIn dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Consulter son réseau professionnel et opportunités",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.linkedin.com"
+    }
+  },
+  {
+    "id": "act_239",
+    "category": "navigation",
+    "title": "Ouvrir Météo France",
+    "description": "Ouvre le site Météo France dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Connaître les prévisions météo du jour",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://meteofrance.com"
+    }
+  },
+  {
+    "id": "act_240",
+    "category": "navigation",
+    "title": "Ouvrir Amazon France",
+    "description": "Ouvre le site Amazon France dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Suivre une livraison ou commander un article",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.amazon.fr"
+    }
+  },
+  {
+    "id": "act_241",
+    "category": "navigation",
+    "title": "Ouvrir Leboncoin",
+    "description": "Ouvre le site Leboncoin dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Parcourir les petites annonces locales",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.leboncoin.fr"
+    }
+  },
+  {
+    "id": "act_242",
+    "category": "navigation",
+    "title": "Ouvrir Speedtest (Test de Débit)",
+    "description": "Ouvre le site Speedtest (Test de Débit) dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Mesurer le débit et la latence de sa connexion Wi-Fi/Fibre",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.speedtest.net"
+    }
+  },
+  {
+    "id": "act_243",
+    "category": "navigation",
+    "title": "Ouvrir Canva",
+    "description": "Ouvre le site Canva dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Créer un visuel ou une miniature rapidement",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.canva.com"
+    }
+  },
+  {
+    "id": "act_244",
+    "category": "navigation",
+    "title": "Ouvrir Stack Overflow",
+    "description": "Ouvre le site Stack Overflow dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Trouver la solution à une erreur de code",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://stackoverflow.com"
+    }
+  },
+  {
+    "id": "act_245",
+    "category": "navigation",
+    "title": "Ouvrir DuckDuckGo",
+    "description": "Ouvre le site DuckDuckGo dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Effectuer une recherche web respectueuse de la vie privée",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://duckduckgo.com"
+    }
+  },
+  {
+    "id": "act_246",
+    "category": "navigation",
+    "title": "Ouvrir Proton Mail",
+    "description": "Ouvre le site Proton Mail dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Accéder à sa messagerie chiffrée",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://mail.proton.me"
+    }
+  },
+  {
+    "id": "act_247",
+    "category": "navigation",
+    "title": "Ouvrir Twitch Browse",
+    "description": "Ouvre le site Twitch Browse dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Découvrir de nouveaux lives et catégories de jeux",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.twitch.tv/directory"
+    }
+  },
+  {
+    "id": "act_248",
+    "category": "navigation",
+    "title": "Ouvrir Trello",
+    "description": "Ouvre le site Trello dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Gérer son tableau de tâches en méthode Kanban",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://trello.com"
+    }
+  },
+  {
+    "id": "act_249",
+    "category": "navigation",
+    "title": "Ouvrir Figma Web",
+    "description": "Ouvre le site Figma Web dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Travailler sur ses maquettes d'interface",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.figma.com"
+    }
+  },
+  {
+    "id": "act_250",
+    "category": "navigation",
+    "title": "Ouvrir Traducteur Reverso",
+    "description": "Ouvre le site Traducteur Reverso dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Vérifier la conjugaison ou la grammaire",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.reverso.net"
+    }
+  },
+  {
+    "id": "act_251",
+    "category": "navigation",
+    "title": "Ouvrir Courrier Outlook Web",
+    "description": "Ouvre le site Courrier Outlook Web dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Consulter sa boîte mail Microsoft personnelle",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://outlook.live.com"
+    }
+  },
+  {
+    "id": "act_252",
+    "category": "navigation",
+    "title": "Ouvrir Docker Hub",
+    "description": "Ouvre le site Docker Hub dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Rechercher des images officielles de conteneurs",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://hub.docker.com"
+    }
+  },
+  {
+    "id": "act_253",
+    "category": "navigation",
+    "title": "Ouvrir Package Tracker (Suivi Colis)",
+    "description": "Ouvre le site Package Tracker (Suivi Colis) dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Suivre tous ses colis en transit sur une seule page",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://parcelsapp.com"
+    }
+  },
+  {
+    "id": "act_254",
+    "category": "navigation",
+    "title": "Ouvrir Convertisseur Monnaies / XE",
+    "description": "Ouvre le site Convertisseur Monnaies / XE dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Convertir devises et taux de change",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.xe.com"
+    }
+  },
+  {
+    "id": "act_255",
+    "category": "navigation",
+    "title": "Ouvrir Horloge Mondiale / TimeAndDate",
+    "description": "Ouvre le site Horloge Mondiale / TimeAndDate dans le navigateur par défaut",
+    "source": "Personal bookmarks deck",
+    "practical_interest": "Vérifier l'heure chez des collaborateurs à l'étranger",
+    "mechanism": "browser_url",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "url": "https://www.timeanddate.com/worldclock/"
+    }
+  },
+  {
+    "id": "act_256",
+    "category": "productivity",
+    "title": "Coller Email Personnel",
+    "description": "Tape automatiquement son adresse email sans faute de frappe",
+    "source": "Text expander macro",
+    "practical_interest": "Remplir les formulaires d'inscription en un éclair",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Champ texte actif",
+    "preset_data": {
+      "text": "mon.adresse@email.com"
+    }
+  },
+  {
+    "id": "act_257",
+    "category": "productivity",
+    "title": "Coller Numéro de Téléphone",
+    "description": "Tape son numéro de mobile",
+    "source": "Text expander macro",
+    "practical_interest": "Éviter de chercher ou taper son numéro sur le pavé numérique",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Champ texte actif",
+    "preset_data": {
+      "text": "06 00 00 00 00"
+    }
+  },
+  {
+    "id": "act_258",
+    "category": "productivity",
+    "title": "Insérer Date du Jour (AAAA-MM-JJ)",
+    "description": "Tape la date actuelle au format ISO standard",
+    "source": "Daily journal & documentation macro",
+    "practical_interest": "Dater des notes, comptes-rendus ou noms de fichiers",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Champ texte actif",
+    "preset_data": {
+      "format": "YYYY-MM-DD"
+    }
+  },
+  {
+    "id": "act_259",
+    "category": "productivity",
+    "title": "Insérer Heure Actuelle (HH:MM)",
+    "description": "Tape l'horodatage courant",
+    "source": "Log & meeting notes",
+    "practical_interest": "Prendre des notes de réunion horodatées",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Champ texte actif",
+    "preset_data": {
+      "format": "HH:MM"
+    }
+  },
+  {
+    "id": "act_260",
+    "category": "productivity",
+    "title": "Formule de Politesse Pro",
+    "description": "Colle : 'Bien cordialement,\\nJe reste à votre disposition.'",
+    "source": "Email templates deck",
+    "practical_interest": "Conclure un email professionnel poliment",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Client email actif",
+    "preset_data": {
+      "text": "Bien cordialement,\nJe reste à votre disposition pour tout échange complémentaire."
+    }
+  },
+  {
+    "id": "act_261",
+    "category": "productivity",
+    "title": "Message d'absence brève",
+    "description": "Colle : 'Je suis actuellement indisponible, je reviens vers vous rapidement.'",
+    "source": "Chat quick reply",
+    "practical_interest": "Répondre rapidement sans perdre le fil",
+    "mechanism": "text_snippet",
+    "status": "ready",
+    "prerequisites": "Messagerie active",
+    "preset_data": {
+      "text": "Bonjour, je suis actuellement en réunion, je reviens vers vous dès que possible."
+    }
+  },
+  {
+    "id": "act_262",
+    "category": "productivity",
+    "title": "Sélectionner Tout (Ctrl+A)",
+    "description": "Sélectionne tout le contenu de la fenêtre ou du champ",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Sélectionner un long texte sans faire défiler la souris",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "a"
+      ]
+    }
+  },
+  {
+    "id": "act_263",
+    "category": "productivity",
+    "title": "Copier (Ctrl+C)",
+    "description": "Copie la sélection dans le presse-papier",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Copier d'un simple toucher tactile",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "c"
+      ]
+    }
+  },
+  {
+    "id": "act_264",
+    "category": "productivity",
+    "title": "Coller (Ctrl+V)",
+    "description": "Colle le contenu du presse-papier",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Coller sans toucher au clavier",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "v"
+      ]
+    }
+  },
+  {
+    "id": "act_265",
+    "category": "productivity",
+    "title": "Coller Texte Brut (Ctrl+Shift+V)",
+    "description": "Colle sans conserver la mise en forme (police, taille, couleur)",
+    "source": "PowerToys / Modern browsers shortcut",
+    "practical_interest": "Éviter les styles indésirables lors de copier-coller",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows 11 / Chrome",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "v"
+      ]
+    }
+  },
+  {
+    "id": "act_266",
+    "category": "productivity",
+    "title": "Annuler la dernière action (Ctrl+Z)",
+    "description": "Annule la dernière saisie ou modification",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Récupérer immédiatement d'une fausse manipulation",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "z"
+      ]
+    }
+  },
+  {
+    "id": "act_267",
+    "category": "productivity",
+    "title": "Rétablir (Ctrl+Y)",
+    "description": "Rétablit l'action annulée",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Remettre en place un élément supprimé par erreur",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "y"
+      ]
+    }
+  },
+  {
+    "id": "act_268",
+    "category": "productivity",
+    "title": "Sauvegarder le Document (Ctrl+S)",
+    "description": "Enregistre le fichier en cours d'édition",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Sauvegarde réflexe d'un geste tactile pour ne rien perdre",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Logiciel actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "s"
+      ]
+    }
+  },
+  {
+    "id": "act_269",
+    "category": "productivity",
+    "title": "Imprimer le Document (Ctrl+P)",
+    "description": "Ouvre la boîte d'impression",
+    "source": "Office shortcuts",
+    "practical_interest": "Lancer l'impression d'une page ou facture",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "p"
+      ]
+    }
+  },
+  {
+    "id": "act_270",
+    "category": "productivity",
+    "title": "Rechercher dans la Page (Ctrl+F)",
+    "description": "Ouvre la barre de recherche textuelle",
+    "source": "Standard Windows shortcut",
+    "practical_interest": "Trouver un mot clé dans un document ou article",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "f"
+      ]
+    }
+  },
+  {
+    "id": "act_271",
+    "category": "productivity",
+    "title": "Remplacer du Texte (Ctrl+H)",
+    "description": "Ouvre la boîte Rechercher et Remplacer",
+    "source": "Office / Code shortcut",
+    "practical_interest": "Corriger un terme partout dans un fichier",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Éditeur actif",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "h"
+      ]
+    }
+  },
+  {
+    "id": "act_272",
+    "category": "productivity",
+    "title": "Minuteur Pomodoro (25 min)",
+    "description": "Démarre un compte à rebours de travail concentré de 25 minutes",
+    "source": "Pomodoro Stream Deck plugin",
+    "practical_interest": "Rythmer ses sessions de travail pour éviter la fatigue",
+    "mechanism": "timer_tool",
+    "status": "ready",
+    "prerequisites": "Compagnon actif",
+    "preset_data": {
+      "duration": 25
+    }
+  },
+  {
+    "id": "act_273",
+    "category": "productivity",
+    "title": "Pause Pomodoro (5 min)",
+    "description": "Lance un minuteur de pause brève de 5 minutes",
+    "source": "Pomodoro plugin",
+    "practical_interest": "S'accorder une pause café et étirements",
+    "mechanism": "timer_tool",
+    "status": "ready",
+    "prerequisites": "Compagnon actif",
+    "preset_data": {
+      "duration": 5
+    }
+  },
+  {
+    "id": "act_274",
+    "category": "productivity",
+    "title": "Chronomètre Simple",
+    "description": "Démarre ou arrête un chronomètre tactile avec affichage sur le téléphone",
+    "source": "Stopwatch deck utility",
+    "practical_interest": "Mesurer le temps passé sur une tâche",
+    "mechanism": "stopwatch_tool",
+    "status": "ready",
+    "prerequisites": "Compagnon actif",
+    "preset_data": {}
+  },
+  {
+    "id": "act_275",
+    "category": "productivity",
+    "title": "Nouvel Onglet Navigateur (Ctrl+T)",
+    "description": "Ouvre un onglet vierge dans le navigateur actif",
+    "source": "Browser navigation shortcuts",
+    "practical_interest": "Lancer une nouvelle recherche sans cliquer sur le +",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur ouvert",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "t"
+      ]
+    }
+  },
+  {
+    "id": "act_276",
+    "category": "productivity",
+    "title": "Fermer l'Onglet Actif (Ctrl+W)",
+    "description": "Ferme l'onglet en cours de lecture",
+    "source": "Browser navigation shortcuts",
+    "practical_interest": "Fermer un onglet lu sans viser la croix",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur ouvert",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "w"
+      ]
+    }
+  },
+  {
+    "id": "act_277",
+    "category": "productivity",
+    "title": "Rouvrir Onglet Fermé (Ctrl+Shift+T)",
+    "description": "Restaure le dernier onglet fermé par erreur",
+    "source": "Browser navigation shortcuts",
+    "practical_interest": "Sauver un onglet fermé par mégarde",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur ouvert",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "t"
+      ]
+    }
+  },
+  {
+    "id": "act_278",
+    "category": "productivity",
+    "title": "Nouvel Onglet Navigation Privée (Ctrl+Shift+N)",
+    "description": "Ouvre une fenêtre incognito sans historique",
+    "source": "Browser shortcuts",
+    "practical_interest": "Tester un site sans cookies ou faire un achat neutre",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Chrome/Edge",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "shift",
+        "n"
+      ]
+    }
+  },
+  {
+    "id": "act_279",
+    "category": "productivity",
+    "title": "Actualiser la Page (F5)",
+    "description": "Recharge la page web active",
+    "source": "Browser navigation",
+    "practical_interest": "Mettre à jour un tableau de bord ou recharger un formulaire",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "keys": [
+        "f5"
+      ]
+    }
+  },
+  {
+    "id": "act_280",
+    "category": "productivity",
+    "title": "Forcer l'Actualisation sans Cache (Ctrl+F5)",
+    "description": "Recharge complètement la page en ignorant les fichiers en cache",
+    "source": "Web development shortcuts",
+    "practical_interest": "Voir les dernières modifications d'un site en cours de dev",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Navigateur",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "f5"
+      ]
+    }
+  },
+  {
+    "id": "act_281",
+    "category": "productivity",
+    "title": "Dupliquer la Ligne Active (Ctrl+D)",
+    "description": "Duplique la ligne de code ou de texte sélectionnée",
+    "source": "VS Code / Notepad++ shortcut",
+    "practical_interest": "Copier rapidement une ligne de configuration",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Éditeur de code",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "d"
+      ]
+    }
+  },
+  {
+    "id": "act_282",
+    "category": "productivity",
+    "title": "Commenter / Décommenter le Code (Ctrl+/)",
+    "description": "Bascule les commentaires sur les lignes sélectionnées",
+    "source": "Code editor shortcuts",
+    "practical_interest": "Désactiver un bloc de code pendant un test",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Éditeur de code",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "slash"
+      ]
+    }
+  },
+  {
+    "id": "act_283",
+    "category": "productivity",
+    "title": "Indenter le Code (Tab)",
+    "description": "Ajoute une tabulation ou indentation",
+    "source": "Code formatting",
+    "practical_interest": "Réaligner un bloc de texte",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Éditeur",
+    "preset_data": {
+      "keys": [
+        "tab"
+      ]
+    }
+  },
+  {
+    "id": "act_284",
+    "category": "productivity",
+    "title": "Désindenter le Code (Shift+Tab)",
+    "description": "Retire un niveau d'indentation",
+    "source": "Code formatting",
+    "practical_interest": "Réajuster la structure du code",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Éditeur",
+    "preset_data": {
+      "keys": [
+        "shift",
+        "tab"
+      ]
+    }
+  },
+  {
+    "id": "act_285",
+    "category": "productivity",
+    "title": "Recherche Globale de Fichiers (Ctrl+P)",
+    "description": "Ouvre la palette de fichiers dans VS Code",
+    "source": "VS Code quick open",
+    "practical_interest": "Sauter instantanément d'un fichier à l'autre",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VS Code ouvert",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "p"
+      ]
+    }
+  },
+  {
+    "id": "act_286",
+    "category": "productivity",
+    "title": "Ouvrir Terminal Intégré (Ctrl+`)",
+    "description": "Bascule l'affichage du terminal dans l'éditeur",
+    "source": "VS Code terminal toggle",
+    "practical_interest": "Lancer des commandes sans changer de fenêtre",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "VS Code ouvert",
+    "preset_data": {
+      "keys": [
+        "ctrl",
+        "grave"
+      ]
+    }
+  },
+  {
+    "id": "act_287",
+    "category": "productivity",
+    "title": "Renommer un Fichier / Symbole (F2)",
+    "description": "Active l'édition du nom de fichier ou renommage intelligent de variable",
+    "source": "Windows Explorer / IDE",
+    "practical_interest": "Renommer proprement sans double-clic hésitant",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "f2"
+      ]
+    }
+  },
+  {
+    "id": "act_288",
+    "category": "productivity",
+    "title": "Supprimer Définitivement (Shift+Suppr)",
+    "description": "Supprime sans passer par la Corbeille",
+    "source": "Windows File Management",
+    "practical_interest": "Nettoyer de gros dossiers temporaires",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Explorateur de fichiers",
+    "preset_data": {
+      "keys": [
+        "shift",
+        "delete"
+      ]
+    }
+  },
+  {
+    "id": "act_289",
+    "category": "productivity",
+    "title": "Propriétés du Fichier (Alt+Entrée)",
+    "description": "Ouvre la fenêtre des propriétés détaillées du fichier sélectionné",
+    "source": "Windows Explorer shortcut",
+    "practical_interest": "Consulter la taille exacte et les autorisations",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Explorateur de fichiers",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "enter"
+      ]
+    }
+  },
+  {
+    "id": "act_290",
+    "category": "productivity",
+    "title": "Bascule Clavier AZERTY / QWERTY (Alt+Shift)",
+    "description": "Change la disposition de langue du clavier Windows",
+    "source": "Windows Input Language Switch",
+    "practical_interest": "Corriger un changement intempestif de langue de frappe",
+    "mechanism": "system_hotkey",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "keys": [
+        "alt",
+        "shift"
+      ]
+    }
+  },
+  {
+    "id": "act_291",
+    "category": "system",
+    "title": "Moniteur CPU",
+    "description": "Affiche l'utilisation CPU en direct avec nom du processeur et mini-graphe",
+    "source": "Stream Deck Hardware Monitor (HWiNFO / OpenHardwareMonitor)",
+    "practical_interest": "Surveiller les pics de charge et la stabilité du système",
+    "mechanism": "sys_monitor",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "sensor": "cpu"
+    }
+  },
+  {
+    "id": "act_292",
+    "category": "system",
+    "title": "Moniteur GPU Dédié (NVIDIA GTX 1650)",
+    "description": "Affiche la charge %, mémoire VRAM et nom de la carte dédiée",
+    "source": "NVML / GPU Monitor",
+    "practical_interest": "Surveiller l'effort graphique en jeu ou rendu 3D",
+    "mechanism": "sys_monitor",
+    "status": "ready",
+    "prerequisites": "GPU NVIDIA",
+    "preset_data": {
+      "sensor": "gpu_dedicated"
+    }
+  },
+  {
+    "id": "act_293",
+    "category": "system",
+    "title": "Moniteur GPU Intégré (Intel UHD)",
+    "description": "Affiche l'utilisation du circuit graphique Intel",
+    "source": "Windows DirectX Performance Counters",
+    "practical_interest": "Vérifier la charge du décodage vidéo matériel",
+    "mechanism": "sys_monitor",
+    "status": "ready",
+    "prerequisites": "Intel UHD Graphics",
+    "preset_data": {
+      "sensor": "gpu_integrated"
+    }
+  },
+  {
+    "id": "act_294",
+    "category": "system",
+    "title": "Moniteur Mémoire RAM en Direct",
+    "description": "Affiche le pourcentage de RAM utilisée et disponible (Go)",
+    "source": "System Resource Monitor",
+    "practical_interest": "Détecter si une application sature la mémoire vive",
+    "mechanism": "sys_monitor",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "sensor": "ram"
+    }
+  },
+  {
+    "id": "act_295",
+    "category": "system",
+    "title": "Vider la Corbeille Windows",
+    "description": "Vide immédiatement la Corbeille de tous les disques",
+    "source": "PowerShell Clear-RecycleBin -Force",
+    "practical_interest": "Récupérer de l'espace disque sans ouvrir la corbeille",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "powershell -Command Clear-RecycleBin -Force -ErrorAction SilentlyContinue"
+    }
+  },
+  {
+    "id": "act_296",
+    "category": "system",
+    "title": "Mettre en Veille le PC (Sleep)",
+    "description": "Met l'ordinateur en veille instantanément",
+    "source": "rundll32.exe powrprof.dll,SetSuspendState",
+    "practical_interest": "Mettre son PC au repos en partant sans attendre",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "sleep"
+    }
+  },
+  {
+    "id": "act_297",
+    "category": "system",
+    "title": "Redémarrer le PC (avec confirmation)",
+    "description": "Redémarre Windows proprement après confirmation tactile",
+    "source": "Windows Shutdown API (shutdown /r /t 0)",
+    "practical_interest": "Relancer le système après une mise à jour",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "restart_prompt"
+    }
+  },
+  {
+    "id": "act_298",
+    "category": "system",
+    "title": "Éteindre le PC (avec confirmation)",
+    "description": "Éteint complètement l'ordinateur après validation",
+    "source": "Windows Shutdown API (shutdown /s /t 0)",
+    "practical_interest": "Éteindre sa machine depuis son lit ou en quittant la pièce",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "shutdown_prompt"
+    }
+  },
+  {
+    "id": "act_299",
+    "category": "system",
+    "title": "Tuer le Processus Non Répondant (Kill Task)",
+    "description": "Ferme de force la fenêtre bloquée au premier plan",
+    "source": "taskkill /f /pid via GetForegroundWindow",
+    "practical_interest": "Débloquer un jeu ou une application figée sans ouvrir le gestionnaire",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "kill_foreground_process"
+    }
+  },
+  {
+    "id": "act_300",
+    "category": "system",
+    "title": "Redémarrer l'Explorateur Windows (explorer.exe)",
+    "description": "Relance explorer.exe en cas de barre des tâches bloquée",
+    "source": "PowerShell Stop-Process -Name explorer",
+    "practical_interest": "Réparer les bugs d'affichage de la barre des tâches instantanément",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "powershell -Command Stop-Process -Name explorer -Force"
+    }
+  },
+  {
+    "id": "act_301",
+    "category": "system",
+    "title": "Bascule Wi-Fi Actif / Inactif",
+    "description": "Active ou désactive l'interface réseau Wi-Fi",
+    "source": "NetAdapter PowerShell commands",
+    "practical_interest": "Couper les ondes ou forcer la connexion Ethernet",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Droits admin",
+    "preset_data": {
+      "action": "toggle_wifi"
+    }
+  },
+  {
+    "id": "act_302",
+    "category": "system",
+    "title": "Bascule Bluetooth Actif / Inactif",
+    "description": "Ouvre la page des paramètres Bluetooth pour connexion rapide",
+    "source": "ms-settings:bluetooth",
+    "practical_interest": "Appairer ou reconnecter une manette ou écouteurs",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "uri": "ms-settings:bluetooth"
+    }
+  },
+  {
+    "id": "act_303",
+    "category": "system",
+    "title": "Vider le Cache DNS (ipconfig /flushdns)",
+    "description": "Nettoie le cache de résolution de noms de domaine",
+    "source": "Windows Networking command",
+    "practical_interest": "Résoudre un problème d'accès à un site fraîchement mis à jour",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "ipconfig /flushdns"
+    }
+  },
+  {
+    "id": "act_304",
+    "category": "system",
+    "title": "Informations Système Rapides",
+    "description": "Affiche une notification avec la version Windows, uptime et IP locale",
+    "source": "Sysinfo summary",
+    "practical_interest": "Vérifier son IP locale ou son temps de fonctionnement",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "show_sysinfo"
+    }
+  },
+  {
+    "id": "act_305",
+    "category": "system",
+    "title": "Générer Rapport Santé Batterie (Laptops)",
+    "description": "Génère et ouvre le rapport officiel powercfg /batteryreport",
+    "source": "Windows Powercfg utility",
+    "practical_interest": "Inspecter la capacité résiduelle et l'usure de sa batterie",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Ordinateur portable",
+    "preset_data": {
+      "cmd": "powershell -Command powercfg /batteryreport /output $env:TEMP\\battery.html; Start-Process $env:TEMP\\battery.html"
+    }
+  },
+  {
+    "id": "act_306",
+    "category": "system",
+    "title": "Mode Performance Maximale (Plan d'Alimentation)",
+    "description": "Active le plan d'énergie Performances optimales",
+    "source": "powercfg /setactive",
+    "practical_interest": "Débloquer toute la puissance CPU pour un calcul lourd ou jeu",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "set_power_high"
+    }
+  },
+  {
+    "id": "act_307",
+    "category": "system",
+    "title": "Mode Économie d'Énergie",
+    "description": "Bascule sur le plan d'économie d'énergie",
+    "source": "powercfg /setactive",
+    "practical_interest": "Augmenter l'autonomie sur batterie et réduire la chauffe",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "action": "set_power_saver"
+    }
+  },
+  {
+    "id": "act_308",
+    "category": "system",
+    "title": "Git Status Rapide",
+    "description": "Exécute git status dans le dossier du projet et affiche le résultat",
+    "source": "Developer workflow deck",
+    "practical_interest": "Vérifier les fichiers modifiés d'un coup d'oeil",
+    "mechanism": "dev_command",
+    "status": "ready",
+    "prerequisites": "Git installé",
+    "preset_data": {
+      "cmd": "git status -s"
+    }
+  },
+  {
+    "id": "act_309",
+    "category": "system",
+    "title": "Git Commit & Push Rapide",
+    "description": "Ouvre la boîte de dialogue pour commiter les changements en cours",
+    "source": "Git workflow",
+    "practical_interest": "Sauvegarder son travail sur le serveur distant",
+    "mechanism": "dev_command",
+    "status": "backlog",
+    "prerequisites": "Dépôt git configuré",
+    "preset_data": {}
+  },
+  {
+    "id": "act_310",
+    "category": "system",
+    "title": "Docker : Arrêter tous les Conteneurs",
+    "description": "Stoppe tous les conteneurs Docker en cours d'exécution",
+    "source": "Docker CLI macro",
+    "practical_interest": "Libérer immédiatement la RAM et le processeur",
+    "mechanism": "dev_command",
+    "status": "ready",
+    "prerequisites": "Docker installé",
+    "preset_data": {
+      "cmd": "docker stop $(docker ps -q)"
+    }
+  },
+  {
+    "id": "act_311",
+    "category": "system",
+    "title": "Docker : Relancer les Conteneurs",
+    "description": "Relance les services docker compose du dossier",
+    "source": "Docker Compose deck",
+    "practical_interest": "Redémarrer son environnement de développement local",
+    "mechanism": "dev_command",
+    "status": "ready",
+    "prerequisites": "Docker installé",
+    "preset_data": {
+      "cmd": "docker compose restart"
+    }
+  },
+  {
+    "id": "act_312",
+    "category": "system",
+    "title": "Docker : Voir les Conteneurs Actifs (docker ps)",
+    "description": "Ouvre un terminal affichant la liste des conteneurs en vie",
+    "source": "Docker CLI",
+    "practical_interest": "Vérifier la santé de ses conteneurs locaux",
+    "mechanism": "dev_command",
+    "status": "ready",
+    "prerequisites": "Docker",
+    "preset_data": {
+      "cmd": "cmd.exe /k docker ps"
+    }
+  },
+  {
+    "id": "act_313",
+    "category": "system",
+    "title": "Ouvrir PowerShell Admin",
+    "description": "Ouvre une console PowerShell avec les privilèges administrateur",
+    "source": "Windows Terminal / RunAs",
+    "practical_interest": "Effectuer une commande système sans faire clic droit",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "powershell -Command Start-Process powershell -Verb runAs"
+    }
+  },
+  {
+    "id": "act_314",
+    "category": "system",
+    "title": "Nettoyage de Disque Windows (cleanmgr)",
+    "description": "Lance l'utilitaire officiel de nettoyage de disque",
+    "source": "cleanmgr.exe",
+    "practical_interest": "Purger les fichiers d'anciennes mises à jour Windows",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "cleanmgr.exe"
+    }
+  },
+  {
+    "id": "act_315",
+    "category": "system",
+    "title": "Vérifier Mises à Jour Windows (Windows Update)",
+    "description": "Ouvre la page de recherche des mises à jour Windows",
+    "source": "ms-settings:windowsupdate",
+    "practical_interest": "Garder son PC sécurisé et à jour",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows 10/11",
+    "preset_data": {
+      "uri": "ms-settings:windowsupdate"
+    }
+  },
+  {
+    "id": "act_316",
+    "category": "system",
+    "title": "Lancer Vérificateur des Fichiers Système (sfc /scannow)",
+    "description": "Démarre l'analyse d'intégrité de Windows en console",
+    "source": "Windows SFC utility",
+    "practical_interest": "Diagnostiquer et réparer des corruptions système",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Droits admin",
+    "preset_data": {
+      "cmd": "powershell -Command Start-Process cmd -ArgumentList '/k sfc /scannow' -Verb runAs"
+    }
+  },
+  {
+    "id": "act_317",
+    "category": "system",
+    "title": "Ouvrir Services Windows (services.msc)",
+    "description": "Lance la console de gestion des services d'arrière-plan",
+    "source": "services.msc",
+    "practical_interest": "Démarrer ou arrêter manuellement un service Windows",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "services.msc"
+    }
+  },
+  {
+    "id": "act_318",
+    "category": "system",
+    "title": "Ouvrir Observateur d'Événements (eventvwr.msc)",
+    "description": "Ouvre les journaux système et d'applications",
+    "source": "eventvwr.msc",
+    "practical_interest": "Comprendre la cause d'un crash récent",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "eventvwr.msc"
+    }
+  },
+  {
+    "id": "act_319",
+    "category": "system",
+    "title": "Ouvrir Éditeur du Registre (regedit)",
+    "description": "Lance regedit avec élévation de privilèges",
+    "source": "regedit.exe",
+    "practical_interest": "Consulter ou modifier une clé de configuration avancée",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "regedit.exe"
+    }
+  },
+  {
+    "id": "act_320",
+    "category": "system",
+    "title": "Ouvrir Gestionnaire de Périphériques (devmgmt.msc)",
+    "description": "Affiche la liste du matériel connecté et pilotes",
+    "source": "devmgmt.msc",
+    "practical_interest": "Vérifier la reconnaissance d'un périphérique USB ou carte",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "devmgmt.msc"
+    }
+  },
+  {
+    "id": "act_321",
+    "category": "system",
+    "title": "Ouvrir Gestion des Disques (diskmgmt.msc)",
+    "description": "Affiche les partitions et disques durs connectés",
+    "source": "diskmgmt.msc",
+    "practical_interest": "Formater ou partitionner une clé USB ou un SSD",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "diskmgmt.msc"
+    }
+  },
+  {
+    "id": "act_322",
+    "category": "system",
+    "title": "Ouvrir Moniteur de Ressources (resmon.exe)",
+    "description": "Ouvre le moniteur détaillé des accès disque, réseau et CPU",
+    "source": "resmon.exe",
+    "practical_interest": "Identifier quel processus sature le disque ou le réseau",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "resmon.exe"
+    }
+  },
+  {
+    "id": "act_323",
+    "category": "system",
+    "title": "Sauvegarde Rapide Point de Restauration",
+    "description": "Crée un point de restauration système Windows immédiat",
+    "source": "PowerShell Checkpoint-Computer",
+    "practical_interest": "Sécuriser l'état du système avant d'installer un pilote",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Droits admin",
+    "preset_data": {
+      "cmd": "powershell -Command Checkpoint-Computer -Description 'StreamDeckRestorePoint' -RestorePointType 'MODIFY_SETTINGS'"
+    }
+  },
+  {
+    "id": "act_324",
+    "category": "system",
+    "title": "Activer / Désactiver Touchpad Ordinateur Portable",
+    "description": "Ouvre la page des paramètres du pavé tactile",
+    "source": "ms-settings:devices-touchpad",
+    "practical_interest": "Désactiver le touchpad quand on branche une souris",
+    "mechanism": "app_launch",
+    "status": "ready",
+    "prerequisites": "Ordinateur portable",
+    "preset_data": {
+      "uri": "ms-settings:devices-touchpad"
+    }
+  },
+  {
+    "id": "act_325",
+    "category": "system",
+    "title": "Éjecter Clé USB en Toute Sécurité",
+    "description": "Ouvre la liste des périphériques amovibles pour éjection propre",
+    "source": "Windows Safely Remove Hardware",
+    "practical_interest": "Éviter la corruption de données sur support USB",
+    "mechanism": "system_command",
+    "status": "ready",
+    "prerequisites": "Windows",
+    "preset_data": {
+      "cmd": "rundll32.exe shell32.dll,Control_RunDLL hotplug.dll"
+    }
+  }
+]
